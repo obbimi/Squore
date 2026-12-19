@@ -166,6 +166,7 @@ public class Preferences extends Activity {
                     case squoreBrand:
                         Brand brand = RWValues.getEnum(PreferenceKeys.squoreBrand, Preferences.this, Brand.class, Brand.Squore);
                         if ( Brand.brand != brand ) {
+                            Brand.brand = brand;
                             ResetPrefs.resetToDefaults(Preferences.this, R.xml.preferences);
                             RWValues.setEnum(PreferenceKeys.squoreBrand, Preferences.this, brand);
                             Brand.setBrandPrefs(Preferences.this);

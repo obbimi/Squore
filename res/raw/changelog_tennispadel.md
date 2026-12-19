@@ -1,3 +1,10 @@
+## 4.62 (dec 2026)
+
+- new match format options to
+  - not play tiebreaks
+  - swap sides every 4 games
+- bugfixes in Speech functionality
+
 ## 4.61 (okt 2026)
 
 - target sdk36 (forced by Google)

@@ -1422,6 +1422,7 @@ public class ScoreBoard extends XActivity implements /*NfcAdapter.CreateNdefMess
                 GSMModel gsmModelPrev = (GSMModel) previous;
                 GSMModel gsmModelNew = (GSMModel) ScoreBoard.matchModel;
 
+                NonFinalSetFinish nonFinalSetFinish = gsmModelPrev.getNonFinalSetFinish();
                 gsmModelNew.setNonFinalSetFinish(nonFinalSetFinish);
 
                 FinalSetFinish finalSetFinish = gsmModelPrev.getFinalSetFinish();
