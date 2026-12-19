@@ -1421,8 +1421,12 @@ public class ScoreBoard extends XActivity implements /*NfcAdapter.CreateNdefMess
             if ( matchModel instanceof GSMModel ) {
                 GSMModel gsmModelPrev = (GSMModel) previous;
                 GSMModel gsmModelNew = (GSMModel) ScoreBoard.matchModel;
+
+                gsmModelNew.setNonFinalSetFinish(nonFinalSetFinish);
+
                 FinalSetFinish finalSetFinish = gsmModelPrev.getFinalSetFinish();
                 gsmModelNew.setFinalSetFinish(finalSetFinish);
+
                 gsmModelNew.setGoldenPointFormat(gsmModelPrev.getGoldenPointFormat());
                 gsmModelNew.setStartTiebreakOneGameEarly(gsmModelPrev.getStartTiebreakOneGameEarly());
                 gsmModelNew.setNewBalls(gsmModelPrev.getNewBalls());
@@ -2601,6 +2605,11 @@ public class ScoreBoard extends XActivity implements /*NfcAdapter.CreateNdefMess
                     }
                     if ( playersWhen.contains(ChangeSidesWhen_GSM.AfterEvenGames) ) {
                         if ( (iGameNr1B % 2 == 0) ) {
+                            bChangeSides = true;
+                        }
+                    }
+                    if ( playersWhen.contains(ChangeSidesWhen_GSM.AfterFourGames) ) {
+                        if ( (iGameNr1B % 4 == 0) ) {
                             bChangeSides = true;
                         }
                     }
@@ -4604,6 +4613,7 @@ public class ScoreBoard extends XActivity implements /*NfcAdapter.CreateNdefMess
                     }
                     if ( Brand.isGameSetMatch() ) {
                         GSMModel gsmModel = (GSMModel) m;
+                        PreferenceValues.setEnum   (PreferenceKeys.nonFinalSetFinish        , this, gsmModel.getNonFinalSetFinish());
                         PreferenceValues.setEnum   (PreferenceKeys.finalSetFinish           , this, gsmModel.getFinalSetFinish());
                         PreferenceValues.setEnum   (PreferenceKeys.goldenPointFormat        , this, gsmModel.getGoldenPointFormat());
                         PreferenceValues.setBoolean(PreferenceKeys.StartTiebreakOneGameEarly, this, gsmModel.getStartTiebreakOneGameEarly());

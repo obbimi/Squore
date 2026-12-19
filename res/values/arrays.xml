@@ -287,5 +287,7 @@
         <item>Between Sets</item>
         <item>Every 6 Points In a Tiebreak</item>
         <item>Every 4 Points In a Tiebreak</item>
+        <item>After First Point in Tiebreak</item>
+        <item>After Every 4 Games</item>
     </string-array>
 </resources>

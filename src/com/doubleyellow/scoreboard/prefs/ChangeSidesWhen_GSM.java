@@ -24,5 +24,6 @@ public enum ChangeSidesWhen_GSM {
     EverySixPointsInTiebreak,
     EveryFourPointsInTiebreak,
     AfterFirstPointInTiebreak,
+    AfterFourGames,
     // AfterTieBreak, // for now consider this an 'odd game'
 }

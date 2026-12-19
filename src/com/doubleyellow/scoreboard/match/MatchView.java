@@ -172,6 +172,7 @@ public class MatchView extends ScrollView
         List<Integer> lToggleFormatViews = new ArrayList<>();
         lToggleFormatViews.add(R.id.llPoints);
         lToggleFormatViews.add(R.id.llTieBreakFormat);
+        lToggleFormatViews.add(R.id.llNonFinalSetFinish);
         lToggleFormatViews.add(R.id.llFinalSetFinish);
         lToggleFormatViews.add(R.id.llNewBalls);
         lToggleFormatViews.add(R.id.llPauseDuration);
@@ -204,6 +205,7 @@ public class MatchView extends ScrollView
             lToggleFormatViews.remove((Integer) R.id.llTieBreakFormat);
         }
         if ( Brand.isGameSetMatch() == false ) {
+            lToggleFormatViews.remove((Integer) R.id.llNonFinalSetFinish );
             lToggleFormatViews.remove((Integer) R.id.llFinalSetFinish );
             lToggleFormatViews.remove((Integer) R.id.llNewBalls );
             lToggleFormatViews.remove((Integer) R.id.llPauseDurationBetweenSets );
@@ -298,6 +300,7 @@ public class MatchView extends ScrollView
                 ViewUtil.hideViewsForEver(this, R.id.llNewBalls);
             }
         } else {
+            ViewUtil.hideViewsForEver(this, R.id.llNonFinalSetFinish);
             ViewUtil.hideViewsForEver(this, R.id.llFinalSetFinish);
             ViewUtil.hideViewsForEver(this, R.id.llPauseDurationBetweenSets);
             ViewUtil.hideViewsForEver(this, R.id.llNewBalls);
@@ -420,6 +423,7 @@ public class MatchView extends ScrollView
     private Spinner              spNumberOfGamesToWin;
     private Spinner              spNumberOfServesPerPlayer;
     private Spinner              spTieBreakFormat;
+    private Spinner              spNonFinalSetFinish;
     private Spinner              spFinalSetFinish;
     private Spinner              spNewBalls;
     private Spinner              spHandicap;
@@ -786,6 +790,20 @@ public class MatchView extends ScrollView
                         iaDisabled = new int[] { TieBreakFormat.SelectOneOrTwo.ordinal(), TieBreakFormat.SelectOneOrThree.ordinal(), TieBreakFormat.SelectOneTwoOrThree.ordinal()  };
                     }
                     initEnumSpinner(spTieBreakFormat, TieBreakFormat.class, tbfPref, null, R.array.tiebreakFormatDisplayValues, iaDisabled);
+                }
+            }
+        }
+        {
+            NonFinalSetFinish fsfPref = PreferenceValues.getNonFinalSetFinish(context);
+            spNonFinalSetFinish = (Spinner) findViewById(R.id.spNonFinalSetFinish);
+            if ( spNonFinalSetFinish != null ) {
+                // Currently instanceof Spinner, not EnumSpinner
+                if ( spNonFinalSetFinish instanceof EnumSpinner ) {
+                    EnumSpinner<NonFinalSetFinish> sp = (EnumSpinner<NonFinalSetFinish>) spNonFinalSetFinish;
+                    sp.setSelected(fsfPref);
+                } else {
+                    int[] iaDisabled = null;
+                    initEnumSpinner(spNonFinalSetFinish, NonFinalSetFinish.class, fsfPref, null, R.array.nonFinalSetFinishDisplayValues, iaDisabled);
                 }
             }
         }
@@ -1391,6 +1409,10 @@ public class MatchView extends ScrollView
             GSMModel gsmModel = (GSMModel) model;
             gsmModel.setNrOfPointsToWinGame(iNrOfPoints2Win);
             gsmModel.setNrOfGamesToWinMatch(iNrOfGamesToWinMatch);
+            if ( (spNonFinalSetFinish != null) && (spNonFinalSetFinish.getVisibility() != View.GONE) && ( spNonFinalSetFinish.getSelectedItemPosition() != -1) ) {
+                NonFinalSetFinish nfsf = NonFinalSetFinish.values()[spNonFinalSetFinish.getSelectedItemPosition()];
+                gsmModel.setNonFinalSetFinish(nfsf);
+            }
             if ( (spFinalSetFinish != null) && (spFinalSetFinish.getVisibility() != View.GONE) && ( spFinalSetFinish.getSelectedItemPosition() != -1) ) {
                 FinalSetFinish fsf = FinalSetFinish.values()[spFinalSetFinish.getSelectedItemPosition()];
                 gsmModel.setFinalSetFinish(fsf);

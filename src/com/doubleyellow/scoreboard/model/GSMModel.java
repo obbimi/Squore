@@ -103,6 +103,17 @@ public class GSMModel extends Model
     }
 
     //------------------------
+    // Non Final set finish
+    //------------------------
+    private NonFinalSetFinish m_nonFinalSetFinish = NonFinalSetFinish.TieBreakTo7;
+    public void setNonFinalSetFinish(NonFinalSetFinish v) {
+        m_nonFinalSetFinish = v;
+    }
+    public NonFinalSetFinish getNonFinalSetFinish() {
+        return m_nonFinalSetFinish;
+    }
+
+    //------------------------
     // Final set finish
     //------------------------
     private FinalSetFinish m_finalSetFinish = FinalSetFinish.TieBreakTo7;
@@ -249,20 +260,6 @@ public class GSMModel extends Model
             boolean bIsFinalSet = isFinalSet();
             if ( bIsFinalSet ) {
                 return m_finalSetFinish.numberOfPointsToWinTiebreak();
-/*
-                switch ( m_finalSetFinish ) {
-                    case TieBreakTo7:
-                    case GamesTo12ThenTieBreakTo7:
-                    case NoGames_TieBreakTo7:
-                        return 7;
-                    case TieBreakTo10:
-                    case GamesTo12ThenTieBreakTo10:
-                    case NoGames_TieBreakTo10:
-                        return 10;
-                    default:
-                        return NUMBER_OF_POINTS_TO_WIN_TIEBREAK;
-                }
-*/
             } else {
                 return NUMBER_OF_POINTS_TO_WIN_TIEBREAK;
             }
@@ -972,14 +969,23 @@ public class GSMModel extends Model
         int iGamesTrailer = MapUtil.getInt(player2GamesWon, pLeader.getOther(), 0);
 
         boolean bEndSet = false;
-        if ( iGamesLeader == getNrOfGamesToWinSet() ) {
+        int nrOfGamesToWinSet = getNrOfGamesToWinSet();
+        if ( iGamesLeader == nrOfGamesToWinSet) {
             bEndSet = iGamesLeader - iGamesTrailer >= 2;
             if ( this.getStartTiebreakOneGameEarly() ) {
                 // special case e.g. sets won with 4 games, but tiebreak already played at 3-3
                 bEndSet = iGamesLeader - iGamesTrailer >= 1;
             }
-        } else if ( iGamesLeader > getNrOfGamesToWinSet() ) {
-            bEndSet = iGamesLeader - iGamesTrailer >= 1;
+        } else if ( iGamesLeader > nrOfGamesToWinSet) {
+            if ( isFinalSet() ) {
+                bEndSet = iGamesLeader - iGamesTrailer >= 1;
+            } else {
+                if ( m_nonFinalSetFinish.equals(NonFinalSetFinish.NoTieBreak) ) {
+                    bEndSet = iGamesLeader - iGamesTrailer >= 2;
+                } else {
+                    bEndSet = iGamesLeader - iGamesTrailer >= 1;
+                }
+            }
         }
         if ( bEndSet ) {
             endSet(pLeader, iGamesLeader, iGamesTrailer, bNotifyListeners);
@@ -1027,6 +1033,11 @@ public class GSMModel extends Model
         }
         if ( isFinalSet() ) {
             if ( m_finalSetFinish.numberOfGamesToWinSet() == GSMModel.FS_UNLIMITED_NR_OF_GAMES) {
+                return false;
+            }
+        } else {
+            // option to have NO tiebreak non-final sets
+            if ( m_nonFinalSetFinish.numberOfGamesToWinSet() == GSMModel.FS_UNLIMITED_NR_OF_GAMES) {
                 return false;
             }
         }
@@ -1232,9 +1243,21 @@ public class GSMModel extends Model
                             } else if ( this.getStartTiebreakOneGameEarly() && (iGamesWon - iGamesWonOpp >= 1) ) {
                                 return new Player[] { pPossibleSetBallFor};
                             } else {
-                                if ( iGamesWon == 7 ) {
-                                    // tiebreak (TODO: what if no tiebreak is played in final set)
-                                    return new Player[] { pPossibleSetBallFor};
+                                if ( isFinalSet() ) {
+                                    int iUseThis = m_finalSetFinish.numberOfGamesToWinSet();
+                                    if ( iGamesWon == 7 ) {
+                                        // tiebreak (TODO: what if no tiebreak is played in final set)
+                                        return new Player[] { pPossibleSetBallFor};
+                                    }
+                                } else {
+                                    if ( m_nonFinalSetFinish.equals(NonFinalSetFinish.NoTieBreak) ) {
+                                        return getNoneOfPlayers();
+                                    } else {
+                                        if ( iGamesWon == 7 ) {
+                                            // tiebreak (TODO: what if no tiebreak is played in final set)
+                                            return new Player[] { pPossibleSetBallFor};
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -1281,6 +1304,7 @@ public class GSMModel extends Model
 
     @Override void addFormatSettings(JSONObject joFormat) throws JSONException {
         super.addFormatSettings(joFormat);
+        joFormat.put(PreferenceKeys.nonFinalSetFinish   .toString(), m_nonFinalSetFinish);
         joFormat.put(PreferenceKeys.finalSetFinish      .toString(), m_finalSetFinish);
         joFormat.put(PreferenceKeys.newBalls            .toString(), m_newBalls);
         joFormat.put(JsonKey.lastBallChangeOccurredAtStartOfGame.toString(), m_iLastBallChangeOccurredAtStartOfGame);
@@ -1292,6 +1316,10 @@ public class GSMModel extends Model
     @Override void readFormatSettings(JSONObject joFormat) throws JSONException {
         super.readFormatSettings(joFormat);
 
+        String s4 = joFormat.optString(PreferenceKeys.nonFinalSetFinish.toString());
+        if (StringUtil.isNotEmpty(s4) ) {
+            setNonFinalSetFinish(NonFinalSetFinish.valueOf(s4));
+        }
         String s = joFormat.optString(PreferenceKeys.finalSetFinish.toString());
         if (StringUtil.isNotEmpty(s) ) {
             setFinalSetFinish(FinalSetFinish.valueOf(s));

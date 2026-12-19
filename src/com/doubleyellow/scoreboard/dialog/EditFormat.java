@@ -39,6 +39,7 @@ import com.doubleyellow.scoreboard.match.MatchView;
 import com.doubleyellow.scoreboard.model.DoublesServeSequence;
 import com.doubleyellow.scoreboard.model.GSMModel;
 import com.doubleyellow.scoreboard.model.Model;
+import com.doubleyellow.scoreboard.model.NonFinalSetFinish;
 import com.doubleyellow.scoreboard.model.Player;
 import com.doubleyellow.scoreboard.model.TieBreakFormat;
 import com.doubleyellow.scoreboard.prefs.ColorPrefs;
@@ -77,6 +78,7 @@ public class EditFormat extends BaseAlertDialog {
     private Spinner                           spPauseDuration;
     private ToggleButton                      cbPauseDuration;
     private EnumSpinner<GoldenPointFormat>    spGoldenPointFormat;
+    private EnumSpinner<NonFinalSetFinish>    spNonFinalSetFinish;
     private EnumSpinner<FinalSetFinish>       spFinalSetFinish;
     private CompoundButton                    cbStartTiebreakOneGameEarly;
     private ToggleButton                      tbBestOf_or_TotalOf;
@@ -169,6 +171,13 @@ public class EditFormat extends BaseAlertDialog {
                 spGoldenPointFormat.setSelected(goldenPointFormat);
             }
         }
+        spNonFinalSetFinish = (EnumSpinner<NonFinalSetFinish>) vg.findViewById(R.id.spNonFinalSetFinish);
+        if ( spNonFinalSetFinish != null ) {
+            if ( Brand.isGameSetMatch() ) {
+                NonFinalSetFinish nonFinalSetFinish = ((GSMModel) matchModel).getNonFinalSetFinish();
+                spNonFinalSetFinish.setSelected(nonFinalSetFinish);
+            }
+        }
         spFinalSetFinish = (EnumSpinner<FinalSetFinish>) vg.findViewById(R.id.spFinalSetFinish);
         if ( spFinalSetFinish != null ) {
             if ( Brand.isGameSetMatch() ) {
@@ -219,6 +228,11 @@ public class EditFormat extends BaseAlertDialog {
                         //GoldenPointFormat goldenPointFormat = spGoldenPointFormat.getSelectedEnum(); // DNW yet
                         gsmModel.setGoldenPointFormat(goldenPointFormat);
                         PreferenceValues.setEnum(PreferenceKeys.goldenPointFormat, context, goldenPointFormat);
+                    }
+                    if ( (spNonFinalSetFinish != null) && spNonFinalSetFinish.isEnabled() ) {
+                        NonFinalSetFinish nonFinalSetFinish = NonFinalSetFinish.values()[spNonFinalSetFinish.getSelectedItemPosition()];
+                        gsmModel.setNonFinalSetFinish(nonFinalSetFinish);
+                        PreferenceValues.setEnum(PreferenceKeys.nonFinalSetFinish, context, nonFinalSetFinish);
                     }
                     if ( (spFinalSetFinish != null) && spFinalSetFinish.isEnabled() ) {
                         FinalSetFinish finalSetFinish = FinalSetFinish.values()[spFinalSetFinish.getSelectedItemPosition()];

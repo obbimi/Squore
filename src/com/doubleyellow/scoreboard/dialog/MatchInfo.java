@@ -121,6 +121,12 @@ public class MatchInfo extends BaseAlertDialog {
         }
         if ( matchModel instanceof GSMModel ) {
             {
+                String[] nfsfValues = context.getResources().getStringArray(R.array.nonFinalSetFinishDisplayValues);
+                sb.append("\n");
+                sb.append(getString(R.string.pref_nonFinalSetFinish)).append(" : ").append(nfsfValues[((GSMModel) matchModel).getNonFinalSetFinish().ordinal()]);
+                sb.append("\n");
+            }
+            {
                 String[] fsfValues = context.getResources().getStringArray(R.array.finalSetFinishDisplayValues);
                 sb.append("\n");
                 sb.append(getString(R.string.pref_finalSetFinish)).append(" : ").append(fsfValues[((GSMModel) matchModel).getFinalSetFinish().ordinal()]);

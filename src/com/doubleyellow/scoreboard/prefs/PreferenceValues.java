@@ -371,6 +371,9 @@ public class PreferenceValues extends RWValues
     public static FinalSetFinish getFinalSetFinish(Context context) {
         return _getEnum(PreferenceKeys.finalSetFinish, context, FinalSetFinish.class, FinalSetFinish.TieBreakTo7);
     }
+    public static NonFinalSetFinish getNonFinalSetFinish(Context context) {
+        return _getEnum(PreferenceKeys.nonFinalSetFinish, context, NonFinalSetFinish.class, NonFinalSetFinish.TieBreakTo7);
+    }
     public static NewBalls getNewBalls(Context context) {
         return _getEnum(PreferenceKeys.newBalls, context, NewBalls.class, NewBalls.AfterFirst9ThenEach11);
     }

@@ -251,10 +251,12 @@
 
     <string-array name="changeSidesWhen_GSM_DisplayValues">
         <!-- Keep in line with com.doubleyellow.scoreboard.prefs.ChangeSidesWhen_GSM -->
-        <item>nach ungeraden Sätzen</item>
-        <item>nach geraden Sätzen</item>
+        <item>nach ungeraden Spielen</item>
+        <item>nach geraden Spielen</item>
         <item>zwischen den Sätzen</item>
         <item>alle 6 Punkte in einem Tiebreak</item>
         <item>alle 4 Punkte in einem Tiebreak</item>
+        <item>nach 1 Punkte in einem Tiebreak</item>
+        <item>nach 4 Spielen</item>
     </string-array>
 </resources>

@@ -62,6 +62,7 @@ import com.doubleyellow.scoreboard.main.ScoreBoard;
 import com.doubleyellow.scoreboard.model.FinalSetFinish;
 import com.doubleyellow.scoreboard.model.GSMModel;
 import com.doubleyellow.scoreboard.model.NewBalls;
+import com.doubleyellow.scoreboard.model.NonFinalSetFinish;
 import com.doubleyellow.scoreboard.model.Player;
 import com.doubleyellow.scoreboard.model.TieBreakFormat;
 import com.doubleyellow.scoreboard.speech.Speak;
@@ -395,6 +396,12 @@ public class Preferences extends Activity {
                     case tieBreakFormat:
                         TieBreakFormat tieBreakFormat = PreferenceValues.getTiebreakFormat(Preferences.this);
                         ScoreBoard.getMatchModel().setTiebreakFormat(tieBreakFormat);
+                        break;
+                    case nonFinalSetFinish:
+                        if ( ScoreBoard.getMatchModel() instanceof GSMModel) {
+                            NonFinalSetFinish nonFinalSetFinish = PreferenceValues.getNonFinalSetFinish(Preferences.this);
+                            ((GSMModel) ScoreBoard.getMatchModel()).setNonFinalSetFinish(nonFinalSetFinish);
+                        }
                         break;
                     case finalSetFinish:
                         if ( ScoreBoard.getMatchModel() instanceof GSMModel) {

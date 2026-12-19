@@ -24,6 +24,7 @@ import com.doubleyellow.scoreboard.model.FinalSetFinish;
 import com.doubleyellow.scoreboard.model.GoldenPointFormat;
 import com.doubleyellow.scoreboard.model.HandicapFormat;
 import com.doubleyellow.scoreboard.model.NewBalls;
+import com.doubleyellow.scoreboard.model.NonFinalSetFinish;
 import com.doubleyellow.scoreboard.model.TieBreakFormat;
 import com.doubleyellow.scoreboard.timer.ViewType;
 import com.doubleyellow.util.Feature;
@@ -244,6 +245,7 @@ public enum PreferenceKeys {
 
         /** GSMModel*/
         finalSetFinish(FinalSetFinish.class, false), // also used as JSONKey
+        nonFinalSetFinish(NonFinalSetFinish.class, false), // also used as JSONKey
         newBalls(NewBalls.class, false),       // also used as JSONKey
             newBallsXGamesUpFront(Integer.class, false),
         goldenPointFormat(GoldenPointFormat.class, false), // also used as JSONKey

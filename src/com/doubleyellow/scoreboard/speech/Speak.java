@@ -423,6 +423,13 @@ public class Speak
                         if ( ListUtil.size(gamesWonPerSet) >= 2 ) {
                             // at least one set has to be finished
                             Map<Player, Integer> gamesWonPreviousSet = gamesWonPerSet.get(gamesWonPerSet.size() - 2);
+                            if ( gsmModel.matchHasEnded() ) {
+                                // take last set (no new 0-0 set added)
+                                int maxValue = MapUtil.getMaxValue(gamesWonLastSet);
+                                if ( maxValue != 0 ) {
+                                    gamesWonPreviousSet = gamesWonLastSet;
+                                }
+                            }
                             Player pWinnerInGames = MapUtil.getMaxKey(gamesWonPreviousSet, Player.A);
                             int    iGamesWinner   = gamesWonPreviousSet.get(pWinnerInGames);
                             int    iGamesLoser    = gamesWonPreviousSet.get(pWinnerInGames.getOther());
@@ -454,24 +461,30 @@ public class Speak
                         setTextToSpeak(SpeechType.GSMSetScore, sSetScore);
                     }
                 }
-            }
-
-            if ( (gsmModel != null) && (iServer >= GSMModel.NUMBER_OF_POINTS_TO_WIN_GAME-1) && (gsmModel.isTieBreakGame() == false) ) {
-                int iResGoldenPointOrDeuce = (gsmModel.getGoldenPointFormat().onDeuceNumber() >= 0 && iServer >= GSMModel.NUMBER_OF_POINTS_TO_WIN_GAME - 1 + gsmModel.getGoldenPointFormat().onDeuceNumber() ) ? R.string.oa_golden_point : R.string.oa_deuce;
-                String sDeuceOrGoldenPoint = getResourceString(iResGoldenPointOrDeuce);
-                setTextToSpeak(SpeechType.ScoreServer  , sDeuceOrGoldenPoint);
-                setTextToSpeak(SpeechType.ScoreReceiver, "");
-            } else {
                 if ( model.matchHasEnded() ) {
                     // 0-0 no longer needs to be announced
                 } else {
-                    if ( gsmModel == null || model.hasStarted() == false ) {
+                    if ( gsmModel != null ) {
                         // do not announce zero-zero for TennisPadel
-                        setTextToSpeak(SpeechType.ScoreServer, sServer);
+                    } else {
+                        setTextToSpeak(SpeechType.ScoreServer  , sServer);
                         setTextToSpeak(SpeechType.ScoreReceiver, sXAll__or_sXEqual);
                     }
                 }
+            } else {
+                // not 0-0
+                setTextToSpeak(SpeechType.ScoreServer  , sServer);
+                setTextToSpeak(SpeechType.ScoreReceiver, sXAll__or_sXEqual);
+
+                if ( (gsmModel != null) && (iServer >= GSMModel.NUMBER_OF_POINTS_TO_WIN_GAME - 1) && (gsmModel.isTieBreakGame() == false) ) {
+                    // overwrite score to speak as 'Deuce' or 'Advantage x'
+                    int iResGoldenPointOrDeuce = (gsmModel.getGoldenPointFormat().onDeuceNumber() >= 0 && iServer >= GSMModel.NUMBER_OF_POINTS_TO_WIN_GAME - 1 + gsmModel.getGoldenPointFormat().onDeuceNumber() ) ? R.string.oa_golden_point : R.string.oa_deuce;
+                    String sDeuceOrGoldenPoint = getResourceString(iResGoldenPointOrDeuce);
+                    setTextToSpeak(SpeechType.ScoreServer  , sDeuceOrGoldenPoint);
+                    setTextToSpeak(SpeechType.ScoreReceiver, "");
+                }
             }
+
         } else {
             if ( gsmModel != null  ) {
                 if ( (Math.max(iReceiver, iServer) > 3) && (gsmModel.isTieBreakGame() == false) ) {
@@ -690,7 +703,7 @@ public class Speak
             m_textToSpeech.speak(sText, TextToSpeech.QUEUE_ADD, bundle, type.toString());
             m_iErrorCount = 0;
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, e.getMessage(), e);
             m_iErrorCount++;
             if ( m_iErrorCount > 3 ) {
                 setFeature(Feature.DoNotUse);
