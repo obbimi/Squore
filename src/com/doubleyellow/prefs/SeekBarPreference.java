@@ -26,6 +26,8 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
+
+import com.doubleyellow.scoreboard.prefs.Preferences;
 import com.google.android.material.slider.Slider;
 import com.doubleyellow.scoreboard.R;
 import androidx.annotation.NonNull;
@@ -81,8 +83,8 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
     private void initPreference(Context context, AttributeSet attrs) {
         setValuesFromXml(attrs);
 
-        if (bUseMaterialSlider) {
-            Slider mSlider = new Slider(context);
+        if (bUseMaterialSlider && (context instanceof Preferences) ) {
+            Slider mSlider = new Slider(context, attrs); // this fails if context is ScoreBoard (on startup/activity create)
             mSlider.setValueFrom(mMinValue);
             mSlider.setValueTo(mMaxValue);
             if ( (mInterval > 0) && ((mMaxValue - mMinValue) % mInterval == 0) ) {
@@ -171,7 +173,7 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
         }
 
         //if dependency is false from the beginning, disable the seek bar
-        if ( (view != null) && (view.isEnabled() == false) ) {
+        if ( (view != null) && (view.isEnabled() == false) && (mSeekBarOrSlider != null) ) {
             mSeekBarOrSlider.setEnabled(false);
         }
 
