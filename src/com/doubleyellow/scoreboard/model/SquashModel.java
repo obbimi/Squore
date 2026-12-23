@@ -71,7 +71,7 @@ public class SquashModel extends Model {
                 lastServeSide = ServeSide.R;
             }
             ServeSide nextServeSide        = serversPreferredSide;
-            if ( pServer.equals(lastServer) && (lastServeSide != null) ) {
+            if ( (pServer != null) && pServer.equals(lastServer) && (lastServeSide != null) ) {
                 nextServeSide = lastServeSide.getOther();
             }
 

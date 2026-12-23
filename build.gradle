@@ -30,7 +30,7 @@ buildscript {
 repositories {
     mavenCentral() // for protobuf
     google()
-    maven { url 'https://jitpack.io' } // mqtt
+    maven { url = 'https://jitpack.io' } // mqtt
 
     // required to work with aar file in libs dir
     flatDir {

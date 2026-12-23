@@ -65,10 +65,65 @@
     Without ChromeCast
         <style name="SBTheme" parent="android:Theme.Holo">
 -->
-<!--
-    <style name="SBTheme" parent="Theme.MaterialComponents">
-        was a test for wrapping EditText views in a com.google.android.material.textfield.TextInputLayout
--->
+    <!--
+        Material Design 3 base theme.
+        - follows the light/dark setting of the device
+        - all color roles come from m3_colors.xml (values, values-night and values-watch)
+        The colors the user selects for the scoreboard itself are NOT part of this theme, see ColorPrefs.java
+    -->
+    <style name="Base.SBTheme" parent="Theme.Material3.DayNight">
+        <item name="colorPrimary">@color/sb_md_primary</item>
+        <item name="colorOnPrimary">@color/sb_md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sb_md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sb_md_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/sb_md_inverse_primary</item>
+        <item name="colorSecondary">@color/sb_md_secondary</item>
+        <item name="colorOnSecondary">@color/sb_md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/sb_md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sb_md_on_secondary_container</item>
+        <item name="colorTertiary">@color/sb_md_tertiary</item>
+        <item name="colorOnTertiary">@color/sb_md_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/sb_md_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/sb_md_on_tertiary_container</item>
+        <item name="colorError">@color/sb_md_error</item>
+        <item name="colorOnError">@color/sb_md_on_error</item>
+        <item name="colorErrorContainer">@color/sb_md_error_container</item>
+        <item name="colorOnErrorContainer">@color/sb_md_on_error_container</item>
+        <item name="android:colorBackground">@color/sb_md_surface</item>
+        <item name="colorOnBackground">@color/sb_md_on_surface</item>
+        <item name="colorSurface">@color/sb_md_surface</item>
+        <item name="colorOnSurface">@color/sb_md_on_surface</item>
+        <item name="colorSurfaceVariant">@color/sb_md_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/sb_md_on_surface_variant</item>
+        <item name="colorSurfaceInverse">@color/sb_md_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/sb_md_inverse_on_surface</item>
+        <item name="colorOutline">@color/sb_md_outline</item>
+        <item name="colorOutlineVariant">@color/sb_md_outline_variant</item>
+        <item name="colorSurfaceDim">@color/sb_md_surface_dim</item>
+        <item name="colorSurfaceBright">@color/sb_md_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/sb_md_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/sb_md_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/sb_md_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/sb_md_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/sb_md_surface_container_highest</item>
+
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:ignore="NewApi">true</item> <!-- introduced to suppress edge-to-edge default of sdk 35 -->
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">@bool/sb_md_light_system_bars</item>
+
+        <!-- a theme overlay that re-instates the regular colors: menus must be readable, also if they drop down from the (always dark) action bar of the scoreboard -->
+        <item name="actionBarPopupTheme">@style/ThemeOverlay.SB.Popup</item>
+
+        <!-- views that are not automatically replaced by their Material3 counterpart -->
+        <item name="spinnerStyle">@style/Widget.SB.Spinner</item>
+        <item name="android:spinnerStyle">@style/Widget.SB.Spinner</item>
+        <item name="enumSpinnerStyle">@style/EnumSpinner</item>
+        <item name="android:buttonStyle">@style/Widget.SB.Button.Framework</item>
+        <item name="android:buttonStyleToggle">@style/Widget.SB.ToggleButton</item>
+        <item name="circularProgressBarStyle">@style/CircularProgressBar</item>
+        <item name="preferenceCheckBoxStyle">@style/PreferenceCheckBox</item>
+    </style>
     <style name="SBTheme" parent="Theme.AppCompat">
         <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:ignore="NewApi">true</item> <!-- introduced to suppress edge-to-edge default of sdk 35 -->
 
@@ -128,6 +183,60 @@
 -->
     </style>
 
+    <!-- The scoreboard has its own, user selected, colors. The action bar above it is always dark with light icons and text (see ColorPrefs.java, actionBarBackgroundColor) -->
+    <style name="ThemeOverlay.SB.ScoreBoard" parent="">
+        <item name="actionBarTheme">@style/ThemeOverlay.SB.DarkActionBar</item>
+        <item name="android:windowBackground">@color/dy_dark</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="ThemeOverlay.SB.DarkActionBar" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="colorSurface">@color/dy_dark</item>
+        <item name="colorOnSurface">@color/dy_white</item>
+        <item name="colorOnSurfaceVariant">@color/dy_white</item>
+        <item name="colorControlNormal">@color/dy_white</item>
+        <item name="actionMenuTextColor">@color/dy_white</item>
+        <item name="android:textColorPrimary">@color/dy_white</item>
+        <item name="android:textColorSecondary">@color/dy_white</item>
+    </style>
+    <style name="ThemeOverlay.SB.Popup" parent="">
+        <item name="colorSurface">@color/sb_md_surface</item>
+        <item name="colorOnSurface">@color/sb_md_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/sb_md_on_surface_variant</item>
+        <item name="colorControlNormal">@color/sb_md_on_surface_variant</item>
+        <item name="android:textColorPrimary">@color/m3_default_color_primary_text</item>
+        <item name="android:textColorSecondary">@color/m3_default_color_secondary_text</item>
+    </style>
+
+    <!-- also used for popup of (enum) spinners -->
+    <style name="Widget.SB.Spinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:background">@drawable/m3_spinner_background</item>
+        <item name="android:popupBackground">@drawable/m3_menu_background</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <!-- only for buttons that are not converted to a MaterialButton, e.g. in dialogs of library AndroidBase -->
+    <style name="Widget.SB.Button.Framework" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/m3_button_tonal_background</item>
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="Widget.SB.ToggleButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/m3_button_tonal_background</item>
+        <item name="android:textColor">?attr/colorOnSecondaryContainer</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">56dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <!-- titles in front of a group of elements, e.g. in the 'new match' screens -->
+    <style name="TextAppearance.SB.SectionLabel" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
     <!-- effects e.g. the color in the menu items -->
 <!--
     <style name="SBTextAppearance">
@@ -149,6 +258,7 @@
 <!--
     <style name="SBButton" parent="@android:style/Widget.Button">
 -->
+    <!-- only used for the elements of the scoreboard itself (and cast screens): its colors are user selected and set from java code -->
     <style name="SBButton" parent="@android:style/Widget.Holo.Button">
         <item name="android:background">@drawable/button_dark_rc</item>
         <item name="android:padding">0px</item>
@@ -207,21 +317,34 @@
         -->
     </style>
 
-    <style name="SBPreferencesTheme" parent="Theme.AppCompat">
-        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:ignore="NewApi">true</item> <!-- introduced to suppress edge-to-edge default of sdk 35 -->
-        <!-- simply by specifying this, but not modifying anything the preference screen uses the (very readable) styling of all other prefences screens of the phone -->
+    <!-- Settings screen: rows with Material3 typography and switches -->
+    <style name="SBPreferencesTheme" parent="Base.SBTheme">
 
-        <!-- only influences text in popup windows (multi en single line text) and next to 'text size' slidebars. But not in the description of the preferences -->
-<!--
-        <item name="android:textAllCaps">true</item>
--->
-        <item name="android:textSize">11dp</item>
+<!--        <item name="android:colorBackground">@color/dy_dark</item>-->
 
-<!--
-        <item name="seekBarStyle">@android:style/Widget.SeekBar</item>
-        <item name="seekBarStyle">@android:style/Widget.Holo.SeekBar</item>
--->
+        <item name="android:preferenceStyle">@style/Preference.SB</item>
+        <item name="android:preferenceScreenStyle">@style/Preference.SB</item>
+        <item name="android:dialogPreferenceStyle">@style/Preference.SB.Dialog</item>
+        <item name="android:checkBoxPreferenceStyle">@style/Preference.SB.Switch</item>
+        <item name="android:preferenceCategoryStyle">@style/Preference.SB.Category</item>
+        <!-- editTextPreferenceStyle is not specified on purpose: its dialog layout is not public. In preferences.xml android:layout is used -->
     </style>
+    <style name="Preference.SB" parent="">
+        <item name="android:layout">@layout/m3_preference</item>
+    </style>
+    <style name="Preference.SB.Dialog">
+        <item name="android:positiveButtonText">@android:string/ok</item>
+        <item name="android:negativeButtonText">@android:string/cancel</item>
+    </style>
+    <style name="Preference.SB.Switch">
+        <item name="android:widgetLayout">@layout/m3_preference_switch</item>
+    </style>
+    <style name="Preference.SB.Category" parent="">
+        <item name="android:layout">@layout/m3_preference_category</item>
+        <item name="android:selectable">false</item>
+        <item name="android:shouldDisableView">false</item>
+    </style>
+
 
     <!-- introduced to have a really dark action bark so that the predominantly white icons are clearly visible -->
     <style name="SBActionBar" parent="@android:style/Widget.Holo.ActionBar">

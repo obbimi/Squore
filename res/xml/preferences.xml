@@ -72,7 +72,7 @@
                 />
         </PreferenceCategory>
         <PreferenceCategory android:title="@string/pref_Behaviour">
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:icon="@drawable/dummy"
                 android:key="NrOfSecondsBeforeNotifyingBLEDeviceThatConfirmationIsRequired"
                 android:title="@string/pref_NrOfSecondsBeforeNotifyingBLEDeviceThatConfirmationIsRequired"
@@ -80,7 +80,7 @@
                 android:inputType="number"
                 android:defaultValue="@integer/NrOfSecondsBeforeNotifyingBLEDeviceThatConfirmationIsRequired_default"
                 />
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:icon="@drawable/dummy"
                 android:key="IgnoreAccidentalDoublePress_ThresholdInMilliSeconds"
                 android:title="@string/pref_IgnoreAccidentalDoublePress_ThresholdInMilliSeconds"
@@ -192,12 +192,12 @@
                         dy:displayValues="@array/PlayerColorsNewMatchDisplayValues"
                         dy:enumClass="com.doubleyellow.scoreboard.prefs.PlayerColorsNewMatch"
                         />
-                <EditTextPreference
+                <EditTextPreference android:layout="@layout/m3_preference"
                     android:icon="@drawable/dummy"
                     android:key="PlayerColorsNewMatchA"
                     android:title="@string/lbl_color_A"
                     />
-                <EditTextPreference
+                <EditTextPreference android:layout="@layout/m3_preference"
                     android:icon="@drawable/dummy"
                     android:key="PlayerColorsNewMatchB"
                     android:title="@string/lbl_color_B"
@@ -293,7 +293,7 @@
                                 android:defaultValue="@string/pref_ColorTargets_History_Text_color__Default"/>
             </PreferenceCategory>
 
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:icon="@drawable/dummy"
                 android:key="serveButtonTransparencyNonServer"
                 android:title="@string/pref_serveButtonTransparencyNonServer"
@@ -450,7 +450,7 @@
                 android:title="@string/pref_Hide_division_field_when_game_in_progress"
                 android:defaultValue="@bool/hideFieldDivisionWhenGameInProgress_default"
             />
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:icon="@drawable/yeslet_white_pref"
                 android:key="AppealHandGestureIconSize"
                 android:title="@string/pref_AppealHandGestureIconSize"
@@ -780,7 +780,7 @@
                 dy:displayValues="@array/AutoLockContextDisplayValues"
                 dy:enumClass="com.doubleyellow.scoreboard.prefs.AutoLockContext"
                 />
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:icon="@drawable/dummy"
                 android:key="numberOfMinutesAfterWhichToLockMatch"
                 android:title="@string/pref_numberOfMinutesAfterWhichToLockMatch"
@@ -831,7 +831,7 @@
                 android:summary="@string/pref_showChoosenDecisionShortly_summary"
                 android:defaultValue="@bool/showChoosenDecisionShortly_default"
                 />
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:icon="@drawable/dummy"
                 android:key="OfficialRulesURLs"
                 android:title="@string/pref_OfficialRulesURLs"
@@ -841,7 +841,7 @@
                 />
         </PreferenceCategory>
         <PreferenceCategory android:title="@string/pref_AutoComplete">
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:icon="@drawable/dummy"
                 android:key="numberOfCharactersBeforeAutocomplete"
                 android:title="@string/pref_numberOfCharactersBeforeAutocomplete"
@@ -849,7 +849,7 @@
                 android:inputType="number"
                 android:defaultValue="@integer/numberOfCharactersBeforeAutocomplete_default"
                 />
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:icon="@drawable/dummy"
                 android:key="numberOfCharactersBeforeAutocompleteCountry"
                 android:title="@string/pref_numberOfCharactersBeforeAutocompleteCountry"
@@ -1016,14 +1016,14 @@
                 android:summary="@string/pref_speech_PlayWhiteNoiseSoundFileToKeepAlive_summary"
                 android:defaultValue="@bool/speechOverBT_PlayWhiteNoiseSoundFileToKeepAlive_default__Squash"
                 />
-            <EditTextPreference android:key="speechOverBT_PauseBetweenPlaysToKeepAlive"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="speechOverBT_PauseBetweenPlaysToKeepAlive"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_speech_PauseBetweenPlaysToKeepAlive"
                 android:summary="@string/pref_speech_PauseBetweenPlaysToKeepAlive_summary"
                 android:inputType="number"
                 android:defaultValue="@integer/speechOverBT_PauseBetweenPlaysToKeepAlive_default"
                 />
-            <EditTextPreference android:key="speechOverBT_PlayingVolumeToKeepAlive"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="speechOverBT_PlayingVolumeToKeepAlive"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_speechOverBT_PlayingVolumeToKeepAlive"
                 android:summary="@string/pref_speechOverBT_PlayingVolumeToKeepAlive_summary"
@@ -1055,14 +1055,14 @@
             dy:displayValues="@array/ShareMatchPrefsDisplayValues"
             dy:enumClass="com.doubleyellow.scoreboard.prefs.ShareMatchPrefs"
         />
-        <EditTextPreference android:key="refereeName"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="refereeName"
             android:icon="@drawable/dummy"
                             android:title="@string/pref_refereeName"
                             android:summary="@string/pref_refereeName_summary"
                             android:inputType="textCapWords"
                             android:defaultValue="@string/emptyString"
         />
-        <EditTextPreference android:key="smsResultToNr"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="smsResultToNr"
             android:icon="@drawable/dummy"
                             android:title="@string/pref_smsResultToNr"
                             android:summary="@string/pref_smsResultToNr_summary"
@@ -1070,7 +1070,7 @@
                             android:defaultValue="@string/emptyString"
         />
         <PreferenceCategory android:title="@string/pref_Mail">
-            <EditTextPreference android:key="mailResultTo"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="mailResultTo"
                 android:icon="@android:drawable/ic_dialog_email"
                 android:title="@string/pref_mailResultTo"
                 android:summary="@string/pref_mailResultTo_summary"
@@ -1115,7 +1115,7 @@
                 android:title="@string/pref_DeviceId"
                 android:summary="@string/pref_liveScoreDeviceId_summary"
                 />
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:key="liveScoreDeviceId_customSuffix"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_DeviceId_customSuffix"
@@ -1138,48 +1138,48 @@
                 android:summary="@string/pref_MQTTBrokerURL_Summary"
                 android:icon="@drawable/dummy"
                 android:defaultValue="@string/MQTTBrokerURL_Public__Default"/>
-            <EditTextPreference android:key="MQTTBrokerURL_Custom"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="MQTTBrokerURL_Custom"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_MQTTBrokerURL_Custom"
                 android:defaultValue="@string/MQTTBrokerURL_Custom__Default"
                 />
-            <EditTextPreference android:key="MQTTPublishJoinerLeaverTopic"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="MQTTPublishJoinerLeaverTopic"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_MQTTPublishJoinerLeaverTopic"
                 android:summary="@string/pref_MQTTPublishJoinerLeaverTopic_Summary"
                 android:defaultValue="@string/MQTTPublishJoinerLeaverTopic__Default"
                 />
-            <EditTextPreference android:key="MQTTPublishTopicChange"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="MQTTPublishTopicChange"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_MQTTPublishTopicChange"
                 android:summary="@string/pref_MQTTPublishTopicChange_Summary"
                 android:defaultValue="@string/MQTTTopicChangeTemplate__Default"
                 />
-            <EditTextPreference android:key="MQTTPublishTopicMatch"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="MQTTPublishTopicMatch"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_MQTTPublishTopicMatch"
                 android:summary="@string/pref_MQTTPublishTopicMatch_Summary"
                 android:defaultValue="@string/MQTTTopicMatchTemplate__Default"
                 />
-            <EditTextPreference android:key="MQTTPublishTopicUnloadMatch"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="MQTTPublishTopicUnloadMatch"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_MQTTPublishTopicUnloadMatch"
                 android:summary="@string/pref_MQTTPublishTopicUnloadMatch_Summary"
                 android:defaultValue="@string/MQTTTopicUnloadMatchTemplate__Default"
                 />
-            <EditTextPreference android:key="MQTTPublishTopicDeviceInfo"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="MQTTPublishTopicDeviceInfo"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_MQTTPublishTopicDeviceInfo"
                 android:summary="@string/pref_MQTTPublishTopicDeviceInfo_Summary"
                 android:defaultValue="@string/MQTTTopicDeviceInfoTemplate__Default"
                 />
-            <EditTextPreference android:key="MQTTSubscribeTopicChange"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="MQTTSubscribeTopicChange"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_MQTTSubscribeTopicChange"
                 android:summary="@string/pref_MQTTSubscribeTopicChange_Summary"
                 android:defaultValue="@string/MQTTTopicChangeTemplate__Default"
                 />
-            <EditTextPreference android:key="MQTTOtherDeviceId"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="MQTTOtherDeviceId"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_MQTTOtherDeviceId"
                 android:summary="@string/pref_MQTTOtherDeviceId_Summary"
@@ -1191,7 +1191,7 @@
                 android:title="@string/pref_DeviceId"
                 android:summary="@string/pref_MQTTDeviceId_summary"
                 />
-            <EditTextPreference
+            <EditTextPreference android:layout="@layout/m3_preference"
                 android:key="liveScoreDeviceId_customSuffix"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_DeviceId_customSuffix"
@@ -1205,7 +1205,7 @@
                 android:title="@string/pref_showCastButtonInActionBar"
                 android:defaultValue="@bool/showCastButtonInActionBar_default"
                 />
-            <EditTextPreference android:key="castScreenLogoUrl"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="castScreenLogoUrl"
                 android:icon="@drawable/ic_chromecast"
                 android:title="@string/pref_castScreenLogoUrl"
                 android:defaultValue=""
@@ -1215,7 +1215,7 @@
                 android:icon="@drawable/dummy"
                 android:defaultValue="true"
                 />
-            <EditTextPreference android:key="castScreenSponsorUrl"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="castScreenSponsorUrl"
                 android:icon="@drawable/ic_chromecast"
                 android:title="@string/pref_castScreenSponsorUrl"
                 android:defaultValue=""
@@ -1314,20 +1314,20 @@
                 android:defaultValue="@bool/showTimersAutomatically_default"
                 />
 -->
-            <EditTextPreference android:key="timerWarmup"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="timerWarmup"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_timerWarmup"
                 android:summary="@string/pref_timerWarmup_summary"
                 android:inputType="number"
                 android:defaultValue="@integer/timerWarmup_default__Squash"
                 />
-            <EditTextPreference android:key="timerWarmup_values"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="timerWarmup_values"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_timerWarmup_values"
                 android:summary="@string/pref_timerWarmup_values_summary"
                 android:defaultValue="@string/timerWarmup_values_default__Squash"
                 />
-            <EditTextPreference android:key="timerPauseBeforeFirstGame"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="timerPauseBeforeFirstGame"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_timerPauseBeforeFirstGame"
                 android:summary="@string/pref_timerPauseBeforeFirstGame_summary"
@@ -1335,34 +1335,34 @@
                 android:defaultValue="@integer/timerPauseBeforeFirstGame_default__Squash"
                 />
 
-            <EditTextPreference android:key="timerPauseBeforeFirstGame_values"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="timerPauseBeforeFirstGame_values"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_timerPauseBeforeFirstGame_values"
                 android:summary="@string/pref_timerPauseBeforeFirstGame_values_summary"
                 android:defaultValue="@string/timerPauseBeforeFirstGame_values_default__Squash"
                 />
-            <EditTextPreference android:key="timerPauseBetweenGames"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="timerPauseBetweenGames"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_timerPauseBetweenGames"
                 android:summary="@string/pref_timerPauseBetweenGames_summary"
                 android:inputType="number"
                 android:defaultValue="@integer/timerPauseBetweenGames_default__Squash"
                 />
-            <EditTextPreference android:key="timerPauseBetweenGames_values"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="timerPauseBetweenGames_values"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_timerPauseBetweenGames_values"
                 android:summary="@string/pref_timerPauseBetweenGames_values_summary"
                 android:defaultValue="@string/timerPauseBetweenGames_values_default__Squash"
                 />
 
-            <EditTextPreference android:key="timerPauseBetweenSets"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="timerPauseBetweenSets"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_timerPauseBetweenSets"
                 android:summary="@string/pref_timerPauseBetweenSets_summary"
                 android:inputType="number"
                 android:defaultValue="@integer/timerPauseBetweenSets_default"
                 />
-            <EditTextPreference android:key="timerPauseBetweenSets_values"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="timerPauseBetweenSets_values"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_timerPauseBetweenSets_values"
                 android:summary="@string/pref_timerPauseBetweenSets_values_summary"
@@ -1436,7 +1436,7 @@
                 android:title="@string/pref_autoShow_activeExpediteSystem_dialog"
                 android:defaultValue="false"
                 />
-            <EditTextPreference android:key="showModeDialogAfterXMins"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="showModeDialogAfterXMins"
                 android:icon="@drawable/timer"
                 android:title="@string/activate_mode__Squash"
                 android:summary="@string/pref_autoShow_activeExpediteSystem_dialog_after_X_mins"
@@ -1455,13 +1455,13 @@
                 dy:displayValues="@array/FeatureDisplayValues"
                 dy:enumClass="com.doubleyellow.util.Feature"
                 />
-            <EditTextPreference android:key="autoShowGamePausedDialogAfterXPoints"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="autoShowGamePausedDialogAfterXPoints"
                 android:icon="@drawable/dummy"
                 android:title="@string/pref_autoShow_towelingDown_timer_after_X_points"
                 android:inputType="number"
                 android:defaultValue="@integer/autoShowGamePausedDialogAfterXPoints_default"
                 />
-            <EditTextPreference android:key="timerTowelingDown"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="timerTowelingDown"
                 android:icon="@drawable/timer"
                 android:title="@string/toweling_down"
                 android:inputType="number"
@@ -1532,14 +1532,14 @@
                       android:title="@string/pref_Players"
                       android:summary="@string/pref_Players_summary"
             >
-        <EditTextPreference android:key="playerList"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="playerList"
                             android:icon="@drawable/ic_menu_cc"
                             android:title="@string/pref_playerList"
                             android:summary="@string/pref_playerList_summary"
                             android:inputType="textMultiLine"
                             android:defaultValue="@string/playerList_default"
                 />
-        <EditTextPreference android:key="clubList"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="clubList"
                             android:icon="@drawable/ic_menu_cc"
                             android:title="@string/pref_clubList"
                             android:summary="@string/pref_clubList_summary"
@@ -1547,21 +1547,21 @@
                             android:defaultValue="@string/emptyList_default"
                 />
 
-        <EditTextPreference android:key="refereeList"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="refereeList"
                             android:icon="@drawable/microphone"
                             android:title="@string/pref_refereeList"
                             android:summary="@string/pref_refereeList_summary"
                             android:inputType="textMultiLine"
                 />
 
-        <EditTextPreference android:key="numberOfCharactersBeforeAutocomplete"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="numberOfCharactersBeforeAutocomplete"
             android:icon="@drawable/dummy"
                             android:title="@string/pref_numberOfCharactersBeforeAutocomplete"
                             android:summary="@string/pref_numberOfCharactersBeforeAutocomplete_summary"
                             android:inputType="number"
                             android:defaultValue="@integer/numberOfCharactersBeforeAutocomplete_default"
                 />
-        <EditTextPreference android:key="numberOfCharactersBeforeAutocompleteCountry"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="numberOfCharactersBeforeAutocompleteCountry"
             android:icon="@drawable/dummy"
                             android:title="@string/pref_numberOfCharactersBeforeAutocompleteCountry"
                             android:summary="@string/pref_numberOfCharactersBeforeAutocompleteCountry_summary"
@@ -1569,7 +1569,7 @@
                             android:defaultValue="@integer/numberOfCharactersBeforeAutocompleteCountry_default"
                 />
 
-        <EditTextPreference android:key="maxNumberOfPlayersInGroup"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="maxNumberOfPlayersInGroup"
             android:icon="@drawable/dummy"
                             android:title="@string/pref_maxNumberOfPlayersInGroup"
                             android:summary="@string/pref_maxNumberOfPlayersInGroup_summary"
@@ -1584,7 +1584,7 @@
                                 android:summary="@string/pref_readContactsForAutoCompletion_summary"
                                 android:defaultValue="@bool/readContactsForAutoCompletion_default"
                     />
-            <EditTextPreference android:key="readContactsForAutoCompletion_max"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="readContactsForAutoCompletion_max"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_readContactsForAutoCompletion_max"
                                 android:summary="@string/pref_readContactsForAutoCompletion_max_summary"
@@ -1605,7 +1605,7 @@
                       android:title="@string/pref_matchList"
                       android:summary="@string/pref_matchList_summary"
             >
-        <EditTextPreference android:key="matchList"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="matchList"
                             android:icon="@drawable/ic_action_view_as_list"
                             android:title="@string/pref_matchList"
                             android:summary="@string/pref_matchList_summary"
@@ -1638,14 +1638,14 @@
         />
 
         <PreferenceCategory android:title="@string/pref_Category_Event" android:key="Event">
-            <EditTextPreference android:key="eventList"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="eventList"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_eventList"
                                 android:summary="@string/pref_eventList_summary"
                                 android:defaultValue="@string/eventList_default"
                                 android:inputType="textMultiLine"
                 />
-            <EditTextPreference android:key="roundList"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="roundList"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_roundList"
                                 android:summary="@string/pref_roundList_summary"
@@ -1693,7 +1693,7 @@
                       >
         <PreferenceCategory android:title="@string/pref_Category_Feeds"
                             android:key="Feeds">
-            <EditTextPreference android:key="feedPostUrls"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="feedPostUrls"
                       android:icon="@drawable/ic_action_web_site"
                       android:title="@string/pref_feedPostUrls"
                       android:summary="@string/pref_feedPostUrls_summary"
@@ -1766,21 +1766,21 @@
         </PreferenceCategory>
 
         <PreferenceCategory android:title="@string/pref_VisibilityOfNewTournaments">
-            <EditTextPreference android:key="tournamentWasBusy_DaysBack"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="tournamentWasBusy_DaysBack"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_tournamentWasBusy_DaysBack"
                                 android:summary="@string/pref_tournamentWasBusy_DaysBack_summary"
                                 android:inputType="number"
                                 android:defaultValue="@integer/tournamentWasBusy_DaysBack_default"
                     />
-            <EditTextPreference android:key="tournamentWillStartIn_DaysAhead"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="tournamentWillStartIn_DaysAhead"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_tournamentWillStartIn_DaysAhead"
                                 android:summary="@string/pref_tournamentWillStartIn_DaysAhead_summary"
                                 android:inputType="number"
                                 android:defaultValue="@integer/tournamentWillStartIn_DaysAhead_default"
                     />
-            <EditTextPreference android:key="tournamentMaxDuration_InDays"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="tournamentMaxDuration_InDays"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_tournamentMaxDuration_InDays"
                                 android:summary="@string/pref_tournamentMaxDuration_InDays_summary"
@@ -1795,7 +1795,7 @@
                                 android:summary="@string/pref_prefetchFlags_summary"
                                 android:defaultValue="@bool/prefetchFlags_default"
             />
-            <EditTextPreference android:key="OfficialRulesURLs"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="OfficialRulesURLs"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_OfficialRulesURLs"
                                 android:summary="@string/pref_OfficialRulesURLs_summary"
@@ -1814,35 +1814,35 @@
         </PreferenceCategory>
         <!-- TODO: hide these by default -->
         <PreferenceCategory android:key="Technical" android:title="@string/pref_Category_Technical">
-            <EditTextPreference android:key="FeedFeedsURL"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="FeedFeedsURL"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_feedFeedsURL"
                                 android:summary="@string/pref_feedFeedsURL_summary"
                                 android:inputType="text"
                                 android:defaultValue="@string/feedFeedsURL_default"
             />
-            <EditTextPreference android:key="maximumCacheAgeFeeds"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="maximumCacheAgeFeeds"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_MaximumCacheAgeFeeds"
                                 android:summary="@string/pref_MaximumCacheAgeFeeds_summary"
                                 android:inputType="number"
                                 android:defaultValue="@integer/maximumCacheAgeFeeds_default"
             />
-            <EditTextPreference android:key="feedReadTimeout"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="feedReadTimeout"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_feedReadTimeout"
                                 android:summary="@string/pref_feedReadTimeout_summary"
                                 android:inputType="number"
                                 android:defaultValue="@integer/feedReadTimeout_default"
             />
-            <EditTextPreference android:key="FlagsURLs"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="FlagsURLs"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_FlagsURLs"
                                 android:summary="@string/pref_FlagsURLs_summary"
                                 android:inputType="textMultiLine"
                                 android:defaultValue="@string/FlagsURLs_default"
             />
-            <EditTextPreference android:key="maximumCacheAgeFlags"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="maximumCacheAgeFlags"
                 android:icon="@drawable/dummy"
                                 android:title="@string/pref_maximumCacheAgeFlags"
                                 android:summary="@string/pref_maximumCacheAgeFlags_summary"
@@ -1863,13 +1863,13 @@
                       android:title="@string/pref_MatchFormat"
                       android:summary="@string/pref_MatchFormat_summary"
     >
-        <EditTextPreference android:key="numberOfPointsToWinGame"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="numberOfPointsToWinGame"
                             android:title="@string/pref_gameEndScore"
                             android:summary="@string/pref_gameEndScore_summary"
                             android:inputType="number"
                             android:defaultValue="@integer/gameEndScore_default__Squash"
         />
-        <EditTextPreference android:key="numberOfGamesToWinMatch"
+        <EditTextPreference android:layout="@layout/m3_preference" android:key="numberOfGamesToWinMatch"
                             android:title="@string/pref_numberOfGamesToWin"
                             android:summary="@string/pref_numberOfGamesToWin_summary"
                             android:inputType="number"
@@ -1906,7 +1906,7 @@
                 android:summary="@string/pref_usePowerPlay_summary"
                 android:defaultValue="@bool/usePowerPlay_default"
                 />
-            <EditTextPreference android:key="numberOfPowerPlaysPerPlayerPerMatch"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="numberOfPowerPlaysPerPlayerPerMatch"
                 android:title="@string/pref_numberOfPowerPlaysPerPlayerPerMatch"
                 android:summary="@string/pref_numberOfPowerPlaysPerPlayerPerMatch_summary"
                 android:inputType="number"
@@ -1968,7 +1968,7 @@
                 android:summary="@string/pref_RemoteSettingsURL_summary"
                 android:defaultValue=""
                 />
-            <EditTextPreference android:key="RemoteSettingsURL_Default"
+            <EditTextPreference android:layout="@layout/m3_preference" android:key="RemoteSettingsURL_Default"
                 android:icon="@drawable/ic_action_web_site"
                 android:title="@string/pref_RemoteSettingsURL_Default"
                 android:summary="@string/pref_RemoteSettingsURL_Default_summary"

@@ -43,6 +43,8 @@ import android.provider.ContactsContract;
 import android.util.Log;
 import android.util.TypedValue;
 import android.widget.Toast;
+import android.view.MenuItem;
+import android.graphics.drawable.BitmapDrawable;
 import com.doubleyellow.android.SystemUtil;
 import com.doubleyellow.android.task.DownloadImageTask;
 import com.doubleyellow.android.util.ContentReceiver;
@@ -68,6 +70,7 @@ import com.doubleyellow.scoreboard.model.TieBreakFormat;
 import com.doubleyellow.scoreboard.speech.Speak;
 import com.doubleyellow.scoreboard.util.SDKUtil;
 import com.doubleyellow.util.*;
+import com.doubleyellow.scoreboard.util.MaterialUtil;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -75,13 +78,15 @@ import org.json.JSONObject;
 import java.io.*;
 import java.util.*;
 import java.util.concurrent.Executors;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
 
 /**
  * Activity that allows user to modify preference values.
  * See also:
  * - res/xml/preferences.xml
  */
-public class Preferences extends Activity {
+public class Preferences extends AppCompatActivity {
 
   //public static final int TEXTSIZE_UNIT = TypedValue.COMPLEX_UNIT_DIP;
   //public static final int TEXTSIZE_UNIT = TypedValue.COMPLEX_UNIT_SP;
@@ -98,11 +103,24 @@ public class Preferences extends Activity {
 
         SDKUtil.doSdk36FixForActionBar(this);
 
+        ActionBar actionBar = getSupportActionBar();
+        if ( actionBar != null ) {
+            actionBar.setDisplayHomeAsUpEnabled(true);
+        }
+
         // Display the fragment as the main content.
         FragmentManager     mFragmentManager     = getFragmentManager();
         FragmentTransaction mFragmentTransaction = mFragmentManager.beginTransaction();
         mFragmentTransaction.replace(android.R.id.content, settingsFragment);
         mFragmentTransaction.commit();
+    }
+
+    @Override public boolean onOptionsItemSelected(MenuItem item) {
+        if ( item.getItemId() == android.R.id.home ) {
+            onBackPressed(); // same as system back button
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override protected void onResume() {
@@ -683,6 +701,25 @@ public class Preferences extends Activity {
             return super.findPreference(key.toString());
         }
 
+        /** Only for icons specified in preferences.xml. Icons set from code (flags, selected colors) keep their own colors */
+        private void tintIcons(PreferenceGroup group) {
+            if ( group == null ) { return; }
+            for (int i = 0; i < group.getPreferenceCount(); i++) {
+                Preference preference = group.getPreference(i);
+                if ( (preference.getIcon() instanceof BitmapDrawable) && (PreferenceKeys.showAvatarOn.toString().equals(preference.getKey()) == false) ) {
+                    try {
+                        preference.setIcon(MaterialUtil.tint(getActivity(), preference.getIcon(), com.google.android.material.R.attr.colorOnSurfaceVariant));
+                    } catch (Exception e) {
+                        Log.w(TAG, "could not seticon() for " + preference.getKey());
+                        //throw new RuntimeException(e);
+                    }
+                }
+                if ( preference instanceof PreferenceGroup ) {
+                    tintIcons((PreferenceGroup) preference);
+                }
+            }
+        }
+
         @Override public void onCreate(Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
 
@@ -694,6 +731,7 @@ public class Preferences extends Activity {
                 e.printStackTrace();
                 ResetPrefs.resetToDefaults(getActivity(), R.xml.preferences);
             }
+            tintIcons(getPreferenceScreen());
 
             final PreferenceGroup  psAppearance = (PreferenceGroup ) this.findPreference(PreferenceKeys.Appearance    );
             final PreferenceGroup  psInternet   = (PreferenceGroup ) this.findPreference(PreferenceKeys.webIntegration);

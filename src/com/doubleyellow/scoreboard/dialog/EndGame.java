@@ -293,7 +293,11 @@ public class EndGame extends BaseAlertDialog
         if ( cdAutoClose != null ) {
             cdAutoClose.cancel();
         }
-        dialog.dismiss();
+        try {
+            dialog.dismiss();
+        } catch (Exception e) {
+            //throw new RuntimeException(e);
+        }
         switch ( which ) {
             case BTN_END_GAME:
                 setNextRacketlonDiscipline();

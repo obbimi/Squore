@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Design 3 color roles, generated from the Squore blue (#4CA3D9) and yellow (#FDE800). Light scheme. -->
+<resources>
+    <color name="sb_md_primary">#006591</color>
+    <color name="sb_md_on_primary">#FFFFFF</color>
+    <color name="sb_md_primary_container">#C9E6FF</color>
+    <color name="sb_md_on_primary_container">#001E2F</color>
+    <color name="sb_md_inverse_primary">#89CEFF</color>
+    <color name="sb_md_secondary">#4D6171</color>
+    <color name="sb_md_on_secondary">#FFFFFF</color>
+    <color name="sb_md_secondary_container">#D0E5F8</color>
+    <color name="sb_md_on_secondary_container">#071E2B</color>
+    <color name="sb_md_tertiary">#695F00</color>
+    <color name="sb_md_on_tertiary">#FFFFFF</color>
+    <color name="sb_md_tertiary_container">#F4E569</color>
+    <color name="sb_md_on_tertiary_container">#1F1C00</color>
+    <color name="sb_md_error">#BA1A1A</color>
+    <color name="sb_md_on_error">#FFFFFF</color>
+    <color name="sb_md_error_container">#FFDAD6</color>
+    <color name="sb_md_on_error_container">#410002</color>
+    <color name="sb_md_surface">#F8F9FD</color>
+    <color name="sb_md_on_surface">#191C1F</color>
+    <color name="sb_md_surface_variant">#DCE3EB</color>
+    <color name="sb_md_on_surface_variant">#40484E</color>
+    <color name="sb_md_inverse_surface">#2E3134</color>
+    <color name="sb_md_inverse_on_surface">#EFF1F5</color>
+    <color name="sb_md_outline">#70787F</color>
+    <color name="sb_md_outline_variant">#C0C7CF</color>
+    <color name="sb_md_surface_dim">#D8DADE</color>
+    <color name="sb_md_surface_bright">#F8F9FD</color>
+    <color name="sb_md_surface_container_lowest">#FFFFFF</color>
+    <color name="sb_md_surface_container_low">#F2F4F7</color>
+    <color name="sb_md_surface_container">#ECEEF2</color>
+    <color name="sb_md_surface_container_high">#E6E8EC</color>
+    <color name="sb_md_surface_container_highest">#E1E2E6</color>
+    <bool name="sb_md_light_system_bars">true</bool>
+</resources>

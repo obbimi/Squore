@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Design 3 color roles, generated from the Squore blue (#4CA3D9) and yellow (#FDE800). Wear OS: always the dark scheme. -->
+<resources>
+    <color name="sb_md_primary">#89CEFF</color>
+    <color name="sb_md_on_primary">#00344D</color>
+    <color name="sb_md_primary_container">#004C6E</color>
+    <color name="sb_md_on_primary_container">#C9E6FF</color>
+    <color name="sb_md_inverse_primary">#006591</color>
+    <color name="sb_md_secondary">#B4C9DB</color>
+    <color name="sb_md_on_secondary">#1E3341</color>
+    <color name="sb_md_secondary_container">#354958</color>
+    <color name="sb_md_on_secondary_container">#D0E5F8</color>
+    <color name="sb_md_tertiary">#D7C950</color>
+    <color name="sb_md_on_tertiary">#363100</color>
+    <color name="sb_md_tertiary_container">#4F4800</color>
+    <color name="sb_md_on_tertiary_container">#F4E569</color>
+    <color name="sb_md_error">#FFB4AB</color>
+    <color name="sb_md_on_error">#690005</color>
+    <color name="sb_md_error_container">#93000A</color>
+    <color name="sb_md_on_error_container">#FFDAD6</color>
+    <color name="sb_md_surface">#101417</color>
+    <color name="sb_md_on_surface">#E1E2E6</color>
+    <color name="sb_md_surface_variant">#40484E</color>
+    <color name="sb_md_on_surface_variant">#C0C7CF</color>
+    <color name="sb_md_inverse_surface">#E1E2E6</color>
+    <color name="sb_md_inverse_on_surface">#2E3134</color>
+    <color name="sb_md_outline">#8A9299</color>
+    <color name="sb_md_outline_variant">#40484E</color>
+    <color name="sb_md_surface_dim">#101417</color>
+    <color name="sb_md_surface_bright">#36393D</color>
+    <color name="sb_md_surface_container_lowest">#0B0F11</color>
+    <color name="sb_md_surface_container_low">#191C1F</color>
+    <color name="sb_md_surface_container">#1D2023</color>
+    <color name="sb_md_surface_container_high">#272A2D</color>
+    <color name="sb_md_surface_container_highest">#323538</color>
+    <bool name="sb_md_light_system_bars">false</bool>
+</resources>
