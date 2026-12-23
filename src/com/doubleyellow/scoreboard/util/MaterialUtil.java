@@ -18,6 +18,7 @@ package com.doubleyellow.scoreboard.util;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -44,6 +45,8 @@ import com.google.android.material.textfield.TextInputLayout;
  * as the ones specified in layout files.
  */
 public class MaterialUtil {
+    protected static final String TAG = "SB." + MaterialUtil.class.getSimpleName();
+
     private MaterialUtil() {}
 
     /** Get the value of one of the Material color roles of the current theme, e.g. com.google.android.material.R.attr.colorSurface */
