@@ -23,6 +23,8 @@ import android.util.AttributeSet;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import com.google.android.material.slider.Slider;
 import com.doubleyellow.scoreboard.R;
@@ -44,7 +46,7 @@ import androidx.annotation.NonNull;
  *             android:defaultValue="@integer/TextSizePlayerName_default"
  *             android:max="90">
  */
-public class SeekBarPreference extends Preference implements Slider.OnChangeListener, Slider.OnSliderTouchListener {
+public class SeekBarPreference extends Preference implements Slider.OnChangeListener, Slider.OnSliderTouchListener, SeekBar.OnSeekBarChangeListener {
 
     private final String TAG = "SB." + SeekBarPreference.class.getSimpleName();
 
@@ -58,7 +60,11 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
     private int mCurrentValue;
     private String mUnitsLeft  = "";
     private String mUnitsRight = "";
-    private Slider mSlider;
+    private final boolean bUseMaterialSlider = true;
+    //private Slider  mSlider; // m3
+    //private SeekBar mSeekBar; // old
+    private View    mSeekBarOrSlider;
+
 
     private TextView mStatusText;
 
@@ -74,17 +80,27 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
 
     private void initPreference(Context context, AttributeSet attrs) {
         setValuesFromXml(attrs);
-        mSlider = new Slider(context);
-        mSlider.setValueFrom(mMinValue);
-        mSlider.setValueTo(mMaxValue);
-        if ( (mInterval > 0) && ((mMaxValue - mMinValue) % mInterval == 0) ) {
-            mSlider.setStepSize(mInterval); // slider only accepts a step size that exactly fits the range
-        }
-        mSlider.setValue(mMinValue);
-        mSlider.addOnChangeListener(this);
-        mSlider.addOnSliderTouchListener(this);
 
-        setLayoutResource(R.layout.m3_preference_seekbar); // presents the widget below title and summary
+        if (bUseMaterialSlider) {
+            Slider mSlider = new Slider(context);
+            mSlider.setValueFrom(mMinValue);
+            mSlider.setValueTo(mMaxValue);
+            if ( (mInterval > 0) && ((mMaxValue - mMinValue) % mInterval == 0) ) {
+                mSlider.setStepSize(mInterval); // slider only accepts a step size that exactly fits the range
+            }
+            mSlider.setValue(mMinValue);
+            mSlider.addOnChangeListener(this);
+            mSlider.addOnSliderTouchListener(this);
+
+            setLayoutResource(R.layout.m3_preference_seekbar); // presents the widget below title and summary
+
+            mSeekBarOrSlider = mSlider;
+        } else {
+            SeekBar mSeekBar = new SeekBar(context, attrs);
+            mSeekBar.setMax(mMaxValue - mMinValue);
+            mSeekBar.setOnSeekBarChangeListener(this);
+            mSeekBarOrSlider = mSeekBar;
+        }
         setWidgetLayoutResource(R.layout.seek_bar_preference);
     }
 
@@ -113,26 +129,41 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
         return value;
     }
 
+/*
+    @Override protected View onCreateView(ViewGroup parent) {
+        View view = super.onCreateView(parent);
+
+        // The basic preference layout puts the widget frame to the right of the title and summary,
+        // so we need to change it a bit - the seekbar should be under them.
+        LinearLayout layout = (LinearLayout) view;
+        //Log.w(TAG, "BEFORE setOrientation " + this.toString());
+        layout.setOrientation(LinearLayout.VERTICAL);
+        //Log.w(TAG, "AFTER setOrientation " + this.toString());
+
+        return view;
+    }
+*/
+
     @Override public void onBindView(View view) {
         super.onBindView(view);
 
         try {
             // move our seekbar to the new view we've been given
-            ViewGroup oldContainer = (ViewGroup) mSlider.getParent();
-            ViewGroup  newContainer = (ViewGroup) view.findViewById(R.id.seekBarPrefBarContainer);
+            ViewGroup oldContainer = (ViewGroup) mSeekBarOrSlider.getParent();
+            ViewGroup newContainer = (ViewGroup) view.findViewById(R.id.seekBarPrefBarContainer);
 
             if ( oldContainer != newContainer ) {
                 // remove the seekbar from the old view
                 if ( oldContainer != null ) {
                     //Log.w(TAG, "BEFORE removeView " + oldContainer.toString());
-                    oldContainer.removeView(mSlider);
+                    oldContainer.removeView(mSeekBarOrSlider);
                     //Log.w(TAG, "AFTER removeView " + oldContainer.toString());
                 }
                 // remove the existing seekbar (there may not be one) and add ours
                 //Log.w(TAG, "BEFORE removeAllViews " + newContainer.toString());
                 newContainer.removeAllViews();
                 //Log.w(TAG, "AFTER removeAllViews " + newContainer.toString());
-                newContainer.addView(mSlider, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                newContainer.addView(mSeekBarOrSlider, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 //Log.w(TAG, "AFTER addView " + newContainer.toString());
             }
         } catch (Exception ex) {
@@ -141,7 +172,7 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
 
         //if dependency is false from the beginning, disable the seek bar
         if ( (view != null) && (view.isEnabled() == false) ) {
-            mSlider.setEnabled(false);
+            mSeekBarOrSlider.setEnabled(false);
         }
 
         updateView(view);
@@ -158,7 +189,11 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
             mStatusText.setText(String.valueOf(mCurrentValue));
             mStatusText.setMinimumWidth(30);
 
-            setSliderValue(mCurrentValue);
+            if ( mSeekBarOrSlider instanceof SeekBar ) {
+                ((SeekBar) mSeekBarOrSlider).setProgress(mCurrentValue - mMinValue);
+            } else {
+                setSliderValue(mCurrentValue);
+            }
 
             TextView unitsRight = (TextView)view.findViewById(R.id.seekBarPrefUnitsRight);
             unitsRight.setText(mUnitsRight);
@@ -173,11 +208,41 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
     /** the slider throws an exception for values out of range, or values in between 2 steps */
     private void setSliderValue(int iValue) {
         iValue = Math.max(mMinValue, Math.min(mMaxValue, iValue));
-        float fStepSize = mSlider.getStepSize();
-        if ( fStepSize > 0 ) {
-            iValue = mMinValue + Math.round((iValue - mMinValue) / fStepSize) * (int) fStepSize;
+        if (mSeekBarOrSlider instanceof Slider slider) {
+            float fStepSize = slider.getStepSize();
+            if ( fStepSize > 0 ) {
+                iValue = mMinValue + Math.round((iValue - mMinValue) / fStepSize) * (int) fStepSize;
+            }
+            slider.setValue(iValue);
         }
-        mSlider.setValue(iValue);
+    }
+
+    @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+        int newValue = progress + mMinValue;
+
+        if ( newValue > mMaxValue ) {
+            newValue = mMaxValue;
+        } else if ( newValue < mMinValue ) {
+            newValue = mMinValue;
+        } else if ( (mInterval != 1) && newValue % mInterval != 0) {
+            newValue = Math.round(((float)newValue)/mInterval)*mInterval;
+        }
+
+        // change rejected, revert to the previous value
+        if ( callChangeListener(newValue) == false ){
+            seekBar.setProgress(mCurrentValue - mMinValue);
+            return;
+        }
+
+        // change accepted, store it
+        mCurrentValue = newValue;
+        mStatusText.setText(String.valueOf(newValue));
+        try {
+            persistInt(newValue);
+        } catch (ClassCastException e) {
+            persistString(String.valueOf(newValue));
+        }
+
     }
 
     @Override public void onValueChange(@NonNull Slider slider, float value, boolean fromUser) {
@@ -209,8 +274,11 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
     }
 
     @Override public void onStartTrackingTouch(@NonNull Slider slider) {}
-
     @Override public void onStopTrackingTouch(@NonNull Slider slider) {
+        notifyChanged();
+    }
+    @Override public void onStartTrackingTouch(@NonNull SeekBar slider) {}
+    @Override public void onStopTrackingTouch(@NonNull SeekBar slider) {
         notifyChanged();
     }
 
@@ -247,7 +315,7 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
         //Log.w(TAG, "BEFORE super.setEnabled ");
         super.setEnabled(enabled);
         //Log.w(TAG, "AFTER super.setEnabled ");
-        mSlider.setEnabled(enabled);
+        mSeekBarOrSlider.setEnabled(enabled);
         //Log.w(TAG, "AFTER mSlider.setEnabled");
     }
 
@@ -255,8 +323,6 @@ public class SeekBarPreference extends Preference implements Slider.OnChangeList
         super.onDependencyChanged(dependency, disableDependent);
 
         //Disable movement of seek bar when dependency is false
-        if (mSlider != null) {
-            mSlider.setEnabled(!disableDependent);
-        }
+        mSeekBarOrSlider.setEnabled(!disableDependent);
     }
 }
