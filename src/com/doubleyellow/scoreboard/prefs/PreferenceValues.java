@@ -25,6 +25,7 @@ import android.content.res.AssetManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.database.Cursor;
+import android.graphics.Color;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiInfo;
@@ -2385,7 +2386,7 @@ public class PreferenceValues extends RWValues
         return fDir;
     }
 
-    private static final String NO_SHOWCASE_FOR_VERSION_BEFORE = "2026-10-03"; // auto adjusted by shell script 'clean.and.assemble.sh'... which I do not use anymore
+    private static final String NO_SHOWCASE_FOR_VERSION_BEFORE = "2026-12-20"; // auto adjusted by shell script 'clean.and.assemble.sh'... which I do not use anymore
     public static boolean currentDateIsTestDate() {
         return DateUtil.getCurrentYYYY_MM_DD().compareTo(NO_SHOWCASE_FOR_VERSION_BEFORE) <= 0;
     }
