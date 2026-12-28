@@ -21,7 +21,10 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.graphics.Color;
+import android.text.Editable;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -53,6 +56,8 @@ import com.doubleyellow.util.ListUtil;
 import com.doubleyellow.util.StringUtil;
 import com.doubleyellow.view.NextFocusDownListener;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.android.material.checkbox.MaterialCheckBox;
+import com.doubleyellow.scoreboard.util.MaterialUtil;
 
 import org.json.JSONArray;
 
@@ -150,11 +155,11 @@ public class MatchView extends ScrollView
     private boolean bClubsCollapsed     = false;
     private boolean bCountriesCollapsed = false;
     private void initExpandCollapse() {
-        final int[] iToggleClubs = {R.id.match_clubA, R.id.match_clubB};
+        final int[] iToggleClubs = {R.id.til_match_clubA, R.id.til_match_clubB};
         bClubsCollapsed = (ViewUtil.editTextsAreAllEmpty(this, iToggleClubs));
         ViewUtil.installExpandCollapse(this, R.id.lblClubs, iToggleClubs, (bClubsCollapsed ? GONE : VISIBLE), sExpandedCollapsed);
 
-        final int[] iToggleCountries = {R.id.match_countryA, R.id.match_countryB};
+        final int[] iToggleCountries = {R.id.til_match_countryA, R.id.til_match_countryB};
         bCountriesCollapsed = (ViewUtil.editTextsAreAllEmpty(this, iToggleCountries));
         ViewUtil.installExpandCollapse(this, R.id.lblCountries, iToggleCountries, (bCountriesCollapsed ? GONE : VISIBLE), sExpandedCollapsed);
 
@@ -162,7 +167,7 @@ public class MatchView extends ScrollView
         bEventCollapsed = (ViewUtil.editTextsAreAllEmpty(this, iToggleEventViews));
         ViewUtil.installExpandCollapse(this, R.id.lblEvent, iToggleEventViews, (bEventCollapsed ? GONE : VISIBLE), sExpandedCollapsed);
 
-        final int[] iToggleRefViews = {R.id.match_referee, R.id.match_marker, R.id.match_assessor, R.id.ll_AnnouncementLanguage};
+        final int[] iToggleRefViews = {R.id.til_match_referee, R.id.til_match_marker, R.id.til_match_assessor, R.id.ll_AnnouncementLanguage};
         final boolean bRefTxtsAreEmpty = ViewUtil.editTextsAreAllEmpty(this, iToggleRefViews);
         final boolean bLanguageDeviates = PreferenceValues.announcementLanguageDeviates(getContext());
         int iInitialState = bRefTxtsAreEmpty && (bLanguageDeviates == false) ? GONE : VISIBLE;
@@ -229,7 +234,7 @@ public class MatchView extends ScrollView
                 ViewUtil.hideViewsForEver(this, bTrueGoneFalseInvisible
                         , R.id.llDisciplineStart
                       //, R.id.llScoringType /* hand-in/hand-out was actually used in badminton in the past as well */
-                        , R.id.match_marker, R.id.match_assessor
+                        , R.id.til_match_marker, R.id.til_match_assessor
                         , R.id.ll_AnnouncementLanguage
                         , R.id.llNumberOfServesPerPlayer
                 );
@@ -238,7 +243,7 @@ public class MatchView extends ScrollView
                 ViewUtil.hideViewsForEver(this, bTrueGoneFalseInvisible
                         , R.id.llDisciplineStart
                         , R.id.llScoringType
-                        , R.id.match_marker, R.id.match_assessor
+                        , R.id.til_match_marker, R.id.til_match_assessor
                         , R.id.ll_AnnouncementLanguage
                 );
                 break;
@@ -250,7 +255,7 @@ public class MatchView extends ScrollView
                         , R.id.llHandicapFormat
                         , R.id.llScoringType
                         , R.id.llNumberOfServesPerPlayer
-                        , R.id.match_marker, R.id.match_assessor
+                        , R.id.til_match_marker, R.id.til_match_assessor
                         , R.id.ll_AnnouncementLanguage
                 );
                 break;
@@ -273,7 +278,7 @@ public class MatchView extends ScrollView
                 ViewUtil.hideViewsForEver(this, bTrueGoneFalseInvisible
                         //, R.id.lblMatch_BestOf
                         //, R.id.tbBestOf_or_TotalOf
-                        , R.id.match_marker, R.id.match_assessor
+                        , R.id.til_match_marker, R.id.til_match_assessor
                 );
                 break;
         }
@@ -302,7 +307,12 @@ public class MatchView extends ScrollView
         } else {
             ViewUtil.hideViewsForEver(this, R.id.llNonFinalSetFinish);
             ViewUtil.hideViewsForEver(this, R.id.llFinalSetFinish);
+
             ViewUtil.hideViewsForEver(this, R.id.llPauseDurationBetweenSets);
+            ViewUtil.hideViewsForEver(this, R.id.lblPauseDurationSets);       // land
+            ViewUtil.hideViewsForEver(this, R.id.spPauseDurationBetweenSets); // land
+            ViewUtil.hideViewsForEver(this, R.id.cbPauseDurationBetweenSets); // land
+
             ViewUtil.hideViewsForEver(this, R.id.llNewBalls);
             ViewUtil.hideViewsForEver(this, R.id.llChangesSidesWhen);
             ViewUtil.hideViewsForEver(this, R.id.llScoringTypeGSM);
@@ -419,31 +429,31 @@ public class MatchView extends ScrollView
         }
     }
   //private NumberPicker         npGameEndScore = null;
-    private Spinner              spGameEndScore; // e.g. used in landscape but not in portrait
-    private Spinner              spNumberOfGamesToWin;
-    private Spinner              spNumberOfServesPerPlayer;
-    private Spinner              spTieBreakFormat;
-    private Spinner              spNonFinalSetFinish;
-    private Spinner              spFinalSetFinish;
-    private Spinner              spNewBalls;
-    private Spinner              spHandicap;
-    private Spinner              spDisciplineStart;
-    private Spinner              spWarmupDuration;
+    private View                 vGameEndScore; // e.g. used in landscape but not in portrait
+    private View                 vNumberOfGamesToWin;
+    private View                 spNumberOfServesPerPlayer; // TableTennis
+    private View                 spTieBreakFormat;
+    private View                 spNonFinalSetFinish;
+    private View                 spFinalSetFinish;
+    private View                 spNewBalls;
+    private View                 spHandicap;
+    private View                 spDisciplineStart; // Racketlon
+    private View                 spWarmupDuration;
     private ToggleButton         cbWarmupDuration; /* If only 2 options available */
 
-    private Spinner              spPauseDuration;
+    private View                 spPauseDuration;
     private ToggleButton         cbPauseDuration; /* If only 2 options available */
 
-    private Spinner              spPauseDurationBetweenSets;
+    private View                 spPauseDurationBetweenSets;
     private ToggleButton         cbPauseDurationBetweenSets; /* If only 2 options available */
 
     private ToggleButton         tbBestOf_or_TotalOf;
-    private Spinner              spAnnouncementLanguage;
-    private Spinner              spDoublesServeSequence;
+    private View                 spAnnouncementLanguage;
+    private View                 spDoublesServeSequence;
     private CompoundButton       cbUseEnglishScoring;
     private CheckBox             cbUseLiveScoring;
     private CheckBox             cbStartTieBreakOnGameEarlyGSM;
-    private Spinner              spUseGoldenPoint;
+    private View                 spUseGoldenPoint;
     private PreferenceACTextView txtRefereeName;
     private PreferenceACTextView txtMarkerName;
     private PreferenceACTextView txtAssessorName;
@@ -532,11 +542,50 @@ public class MatchView extends ScrollView
         }
         return EnumSpinner.getStringArrayAdapter(context, list, iForceTextSize, iaDisabled);
     }
-    private <T extends Enum<T>> void initEnumSpinner(Spinner spinner, Class<T> clazz, T value, T excludeValue, int iResourceDisplayValues) {
-        initEnumSpinner(spinner, clazz, value, excludeValue, iResourceDisplayValues, null);
+    private <T extends Enum<T>> void initEnumSpinner(View view, Class<T> clazz, T value, T excludeValue, int iResourceDisplayValues) {
+        initEnumSpinner(view, clazz, value, excludeValue, iResourceDisplayValues, null);
     }
-    private <T extends Enum<T>> void initEnumSpinner(Spinner spinner, Class<T> clazz, T value, T excludeValue, int iResourceDisplayValues, int[] iaDisabled) {
-        EnumSpinner.init(spinner, getContext(), clazz, value, excludeValue, iResourceDisplayValues, iForceTextSize, iaDisabled);
+    private <T extends Enum<T>> void initEnumSpinner(View view, Class<T> clazz, T value, T excludeValue, int iResourceDisplayValues, int[] iaDisabled) {
+        if ( view instanceof Spinner spinner) {
+            EnumSpinner.init(spinner, getContext(), clazz, value, excludeValue, iResourceDisplayValues, iForceTextSize, iaDisabled);
+        } else if ( view instanceof TextInputLayout til ) {
+            T[] enumConstants = (T[])(clazz.getEnumConstants());
+            String[] sDisplayValues = null;
+            Context context = getContext();
+            if (iResourceDisplayValues != 0) {
+                try {
+                    sDisplayValues = context.getResources().getStringArray(iResourceDisplayValues);
+                } catch (Resources.NotFoundException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            if (value == null) {
+                value = enumConstants[0];
+            }
+
+            List<String> list = new ArrayList<>();
+            int    iSelectedIndex = 0;
+            String sSelectedText  = "";
+
+            for(int iIdx = 0; iIdx < enumConstants.length; ++iIdx) {
+                T val = enumConstants[iIdx];
+                if (!val.equals(excludeValue)) {
+
+                    String sDisplayValue = ViewUtil.getDisplayValue(clazz, sDisplayValues, val, context);
+                    if (val.equals(value)) {
+                        iSelectedIndex = iIdx;
+                        sSelectedText = sDisplayValue;
+                    }
+                    list.add(sDisplayValue);
+                }
+            }
+            ArrayAdapter<String> dataAdapter = EnumSpinner.getStringArrayAdapter(context, list, iForceTextSize, iaDisabled);
+            AutoCompleteTextView editText = (AutoCompleteTextView) til.getEditText();
+            editText.setText(sSelectedText);
+            editText.setAdapter(dataAdapter);
+            //editText.setSelection(iSelectedIndex);
+        }
     }
     private void initTextViews(View[] tvs) {
         for ( View v:tvs ) {
@@ -632,7 +681,7 @@ public class MatchView extends ScrollView
         txtRefereeName   = findViewById(R.id.match_referee);
         txtMarkerName    = findViewById(R.id.match_marker);
         txtAssessorName  = findViewById(R.id.match_assessor);
-        spAnnouncementLanguage = (Spinner) findViewById(R.id.spAnnouncementLanguage);
+        spAnnouncementLanguage = findViewById(R.id.spAnnouncementLanguage);
         tvsReferee = new View[]{txtRefereeName,txtMarkerName,txtAssessorName, spAnnouncementLanguage};
 
         if ( bIsDoubles ) {
@@ -736,7 +785,7 @@ public class MatchView extends ScrollView
                     @Override public void onClick(View v) {
                         if ( v instanceof CheckBox ) {
                             CheckBox cb = (CheckBox) v;
-                            Object selectedItem = spGameEndScore.getSelectedItem();
+                            Object selectedItem = getSpinnerOrTIL_Value(vGameEndScore); //  spGameEndScore.getSelectedItem();
                             Integer iNrOfGamesToWinSet = Integer.parseInt(String.valueOf(selectedItem).trim());
                             int iStartTiebreakAt = iNrOfGamesToWinSet - ( cb.isChecked() ? 1 : 0 );
                             String sMsg = getContext().getString(R.string.pref_StartTieBreakOneGameEarly_CheckUncheckMsg, iStartTiebreakAt);
@@ -747,8 +796,8 @@ public class MatchView extends ScrollView
             }
         }
 
-        spGameEndScore = (Spinner) findViewById(R.id.spGameEndScore);
-        initGameEndScore(context, spGameEndScore, iGameEndPref, 2, txtPlayerA, cbStartTieBreakOnGameEarlyGSM);
+        vGameEndScore = findViewById(R.id.spGameEndScore);
+        initGameEndScore(context, vGameEndScore, iGameEndPref, 2, txtPlayerA, cbStartTieBreakOnGameEarlyGSM);
 
         int max = Math.max(iNrOfGamesToWinPref, MatchView.MAX_NR_OF_GAMES_TO_WIN);
 /*
@@ -767,22 +816,21 @@ public class MatchView extends ScrollView
         }
 */
 
-        spNumberOfGamesToWin = (Spinner) findViewById(R.id.spNumberOfGamesToWin);
-        initNumberOfGamesToWin(context, spNumberOfGamesToWin, iNrOfGamesToWinPref, max, txtPlayerA);
+        vNumberOfGamesToWin = (View) findViewById(R.id.spNumberOfGamesToWin);
+        initNumberOfGamesToWin(context, vNumberOfGamesToWin, iNrOfGamesToWinPref, max, txtPlayerA);
 
-        spNumberOfServesPerPlayer = (Spinner) findViewById(R.id.spNumberOfServesPerPlayer);
+        spNumberOfServesPerPlayer = findViewById(R.id.spNumberOfServesPerPlayer);
         initNumberOfServesPerPlayer(context, spNumberOfServesPerPlayer, PreferenceValues.numberOfServesPerPlayer(context), 1, 5, txtPlayerA);
         {
             TieBreakFormat tbfPref = PreferenceValues.getTiebreakFormat(context);
             if ( model != null ) {
                 tbfPref = model.getTiebreakFormat();
             }
-            spTieBreakFormat = (Spinner) findViewById(R.id.spTieBreakFormat);
+            spTieBreakFormat = findViewById(R.id.spTieBreakFormat);
             if ( spTieBreakFormat != null ) {
                 // Currently instanceof Spinner, not EnumSpinner
-                if ( spTieBreakFormat instanceof EnumSpinner ) {
-                    EnumSpinner<TieBreakFormat> sp = (EnumSpinner<TieBreakFormat>) spTieBreakFormat;
-                    sp.setSelected(tbfPref);
+                if ( spTieBreakFormat instanceof EnumSpinner esp ) {
+                    esp.setSelected(tbfPref);
                 } else {
                     int[] iaDisabled = null;
                     if ( Brand.isBadminton() ) {
@@ -795,7 +843,7 @@ public class MatchView extends ScrollView
         }
         {
             NonFinalSetFinish fsfPref = PreferenceValues.getNonFinalSetFinish(context);
-            spNonFinalSetFinish = (Spinner) findViewById(R.id.spNonFinalSetFinish);
+            spNonFinalSetFinish = findViewById(R.id.spNonFinalSetFinish);
             if ( spNonFinalSetFinish != null ) {
                 // Currently instanceof Spinner, not EnumSpinner
                 if ( spNonFinalSetFinish instanceof EnumSpinner ) {
@@ -809,7 +857,7 @@ public class MatchView extends ScrollView
         }
         {
             FinalSetFinish fsfPref = PreferenceValues.getFinalSetFinish(context);
-            spFinalSetFinish = (Spinner) findViewById(R.id.spFinalSetFinish);
+            spFinalSetFinish = findViewById(R.id.spFinalSetFinish);
             if ( spFinalSetFinish != null ) {
                 // Currently instanceof Spinner, not EnumSpinner
                 if ( spFinalSetFinish instanceof EnumSpinner ) {
@@ -823,7 +871,7 @@ public class MatchView extends ScrollView
         }
         {
             NewBalls fsfPref = PreferenceValues.getNewBalls(context);
-            spNewBalls = (Spinner) findViewById(R.id.spNewBalls);
+            spNewBalls = findViewById(R.id.spNewBalls);
             if ( spNewBalls != null ) {
                 // Currently instanceof Spinner, not EnumSpinner
                 if ( spNewBalls instanceof EnumSpinner ) {
@@ -841,24 +889,24 @@ public class MatchView extends ScrollView
             List<String> lValues = Preferences.syncAndClean_warmupValues(context);
             int iDuration = PreferenceValues.getWarmupDuration(context);
 
-            cbWarmupDuration = (ToggleButton) findViewById(R.id.cbWarmupDuration);
-            spWarmupDuration = (Spinner)      findViewById(R.id.spWarmupDuration);
+            cbWarmupDuration = findViewById(R.id.cbWarmupDuration);
+            spWarmupDuration = findViewById(R.id.spWarmupDuration);
             iTotNrOfValuesToSelectFrom += initDuration(context, cbWarmupDuration, spWarmupDuration, txtPlayerA, lValues, iDuration);
         }
         {
             List<String> lValues = Preferences.syncAndClean_pauseBetweenGamesValues(context);
             int iDuration = PreferenceValues.getPauseDuration(context);
 
-            cbPauseDuration = (ToggleButton) findViewById(R.id.cbPauseDuration);
-            spPauseDuration = (Spinner)      findViewById(R.id.spPauseDuration);
+            cbPauseDuration = findViewById(R.id.cbPauseDuration);
+            spPauseDuration = findViewById(R.id.spPauseDuration);
             iTotNrOfValuesToSelectFrom += initDuration(context, cbPauseDuration, spPauseDuration, txtPlayerA, lValues, iDuration);
         }
         if ( Brand.isGameSetMatch() ) {
             List<String> lValues = Preferences.syncAndClean_pauseBetweenSetsValues(context);
             int iDuration = PreferenceValues.getPauseDurationBetweenSets(context);
 
-            cbPauseDurationBetweenSets = (ToggleButton) findViewById(R.id.cbPauseDurationBetweenSets);
-            spPauseDurationBetweenSets = (Spinner)      findViewById(R.id.spPauseDurationBetweenSets);
+            cbPauseDurationBetweenSets = findViewById(R.id.cbPauseDurationBetweenSets);
+            spPauseDurationBetweenSets = findViewById(R.id.spPauseDurationBetweenSets);
             iTotNrOfValuesToSelectFrom += initDuration(context, cbPauseDurationBetweenSets, spPauseDurationBetweenSets, txtPlayerA, lValues, iDuration);
         }
 
@@ -870,7 +918,7 @@ public class MatchView extends ScrollView
             }
         }
 
-        tbBestOf_or_TotalOf = (ToggleButton) findViewById(R.id.tbBestOf_or_TotalOf);
+        tbBestOf_or_TotalOf = findViewById(R.id.tbBestOf_or_TotalOf);
         if ( tbBestOf_or_TotalOf != null ) {
             if ( m_model != null ) {
                 tbBestOf_or_TotalOf.setChecked(m_model.playAllGames());
@@ -884,7 +932,7 @@ public class MatchView extends ScrollView
               && PreferenceValues.useSpeechFeature(context).equals(Feature.DoNotUse) ) {
                 ViewUtil.hideViewsForEver(this, R.id.ll_AnnouncementLanguage);
             } else {
-                spAnnouncementLanguage = (Spinner) findViewById(R.id.spAnnouncementLanguage);
+                spAnnouncementLanguage = findViewById(R.id.spAnnouncementLanguage);
                 if (spAnnouncementLanguage != null) {
                     AnnouncementLanguage language = PreferenceValues.officialAnnouncementsLanguage(context);
                     if (spAnnouncementLanguage instanceof EnumSpinner) {
@@ -898,7 +946,7 @@ public class MatchView extends ScrollView
         }
         {
             HandicapFormat hdcPref = PreferenceValues.getHandicapFormat(context);
-            spHandicap = (Spinner) findViewById(R.id.spHandicapFormat);
+            spHandicap = findViewById(R.id.spHandicapFormat);
             if ( spHandicap != null ) {
                 if ( spHandicap instanceof EnumSpinner ) {
                     EnumSpinner<HandicapFormat> sp = (EnumSpinner<HandicapFormat>) spHandicap;
@@ -910,7 +958,7 @@ public class MatchView extends ScrollView
         }
         {
             EnumSet<Sport> sports = PreferenceValues.getDisciplineSequence(context);
-            spDisciplineStart = (Spinner) findViewById(R.id.spDisciplineStart);
+            spDisciplineStart = findViewById(R.id.spDisciplineStart);
             Sport first = sports.iterator().next();
             if ( spDisciplineStart != null ) {
                 if ( spDisciplineStart instanceof EnumSpinner ) {
@@ -925,7 +973,7 @@ public class MatchView extends ScrollView
         if ( bIsDoubles ) {
             if ( Brand.supportsDoubleServeSequence() ) {
                 DoublesServeSequence dssPref = PreferenceValues.getDoublesServeSequence(context);
-                spDoublesServeSequence = (Spinner) findViewById(R.id.spDoublesServeSequence);
+                spDoublesServeSequence = findViewById(R.id.spDoublesServeSequence);
                 if ( spDoublesServeSequence != null ) {
                     if ( spDoublesServeSequence instanceof EnumSpinner ) {
                         EnumSpinner<DoublesServeSequence> sp = (EnumSpinner<DoublesServeSequence>) spDoublesServeSequence;
@@ -955,7 +1003,7 @@ public class MatchView extends ScrollView
             }
             cbUseEnglishScoring.setChecked(useHandInHandOutScoring);
         }
-        spUseGoldenPoint = (Spinner) findViewById(R.id.goldenPointFormat);
+        spUseGoldenPoint = findViewById(R.id.goldenPointFormat);
         if ( spUseGoldenPoint != null ) {
             GoldenPointFormat goldenPointFormatPref = PreferenceValues.goldenPointFormat(context);
             initEnumSpinner(spUseGoldenPoint, GoldenPointFormat.class, goldenPointFormatPref, null, R.array.goldenPointFormatDisplayValues, null);
@@ -973,7 +1021,7 @@ public class MatchView extends ScrollView
                     String [] saDisplayValues = context.getResources().getStringArray(R.array.changeSidesWhen_GSM_DisplayValues);
                     cbChangesSidesWhen = new CheckBox[values.length];
                     for (int i = 0; i < values.length; i++) {
-                        CheckBox cb = new CheckBox(context);
+                        CheckBox cb = new MaterialCheckBox(context);
                         String saDisplayValue = i < saDisplayValues.length ? saDisplayValues[i] : StringUtil.capitalize(values[i]);
                         cb.setText(saDisplayValue);
                         ChangeSidesWhen_GSM eValue = values[i];
@@ -1013,9 +1061,7 @@ public class MatchView extends ScrollView
                 iInitialColor = ColorPrefs.getInitialPlayerColor(getContext(), p, iInitialColor, playerColorsNewMatch);
             }
             btnColor.setTag(iInitialColor);
-            ColorUtil.setBackground(btnColor, iInitialColor); // todo: already coming from feed, e.g. a club color
-            int blackOrWhiteFor = ColorUtil.getBlackOrWhiteFor(iInitialColor);
-            btnColor.setTextColor(blackOrWhiteFor);
+            MaterialUtil.setButtonColor(btnColor, iInitialColor); // todo: already coming from feed, e.g. a club color
             btnColor.invalidate();
             btnColor.setText(btnColor.getHint());
         }
@@ -1046,19 +1092,19 @@ public class MatchView extends ScrollView
                             break;
                         case DialogInterface.BUTTON_NEUTRAL:
                             colorButton.setTag(m_iNoColor);
-                            ColorUtil.setBackground(colorButton, m_iNoColor);
+                            MaterialUtil.setButtonColor(colorButton, m_iNoColor);
                             colorButton.invalidate();
                             colorButton.setText(""); // hint text should still be showing
-                            int noColorTxt = ColorUtil.getBlackOrWhiteFor(m_iNoColor);
-                            colorButton.setTextColor(noColorTxt);
+                          //int noColorTxt = ColorUtil.getBlackOrWhiteFor(m_iNoColor);
+                          //colorButton.setTextColor(noColorTxt);
                             break;
                         case DialogInterface.BUTTON_POSITIVE:
                             colorButton.setTag(m_iColor);
-                            ColorUtil.setBackground(colorButton, m_iColor);
+                            MaterialUtil.setButtonColor(colorButton, m_iColor);
                             colorButton.invalidate();
                             colorButton.setText(colorButton.getHint());
-                            int colorTxt = ColorUtil.getBlackOrWhiteFor(m_iColor);
-                            colorButton.setTextColor(colorTxt);
+                          //int colorTxt = ColorUtil.getBlackOrWhiteFor(m_iColor);
+                          //colorButton.setTextColor(colorTxt);
                             break;
                     }
                 }
@@ -1083,8 +1129,8 @@ public class MatchView extends ScrollView
                     m_iColor = newColor;
                     m_sColor = ColorUtil.getRGBString(m_iColor);
                     Button btnOK = dialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                    ColorUtil.setBackground(btnOK, Color.parseColor(m_sColor));
-                    btnOK.setTextColor(ColorUtil.getBlackOrWhiteFor(m_sColor));
+                    MaterialUtil.setButtonColor(btnOK, Color.parseColor(m_sColor));
+                  //btnOK.setTextColor(ColorUtil.getBlackOrWhiteFor(m_sColor));
                 }
             });
         }
@@ -1100,7 +1146,7 @@ public class MatchView extends ScrollView
     }
 
 
-    public static int initDuration(Context context, ToggleButton cbDuration, Spinner spDuration, TextView tvRefTxtSize, List<String> lValues, int iDuration) {
+    public static int initDuration(Context context, ToggleButton cbDuration, View spDuration, TextView tvRefTxtSize, List<String> lValues, int iDuration) {
         if ( (cbDuration != null) && ListUtil.size(lValues) == 2 ) {
             cbDuration.setVisibility(VISIBLE);
             if ( spDuration != null ) {
@@ -1118,9 +1164,7 @@ public class MatchView extends ScrollView
                 cbDuration.setVisibility(GONE); // assume a related spinner will allow user to set more than 2 values
             }
 
-            ArrayAdapter<String> dataAdapter = getStringArrayAdapter(context, lValues, tvRefTxtSize);
-            spDuration.setAdapter(dataAdapter);
-            spDuration.setSelection(lValues.indexOf(String.valueOf(iDuration)));
+            initSpinnerOrTIL_WithAdapterAndIndex(context, spDuration, tvRefTxtSize, lValues, lValues.indexOf(String.valueOf(iDuration)));
             return ListUtil.size(lValues);
         }
         return 0;
@@ -1131,8 +1175,7 @@ public class MatchView extends ScrollView
         if ( txtPlayer != null ) {
             spClub.setOnFocusChangeListener(new OnFocusChangeListener() {
                 @Override public void onFocusChange(View v, boolean hasFocus) {
-                    if ( (v instanceof AutoCompleteTextView) && (hasFocus == false) && ViewUtil.areAllEmpty(txtPlayer)) {
-                        AutoCompleteTextView actv = (AutoCompleteTextView) v;
+                    if ( (v instanceof AutoCompleteTextView actv) && (hasFocus == false) && ViewUtil.areAllEmpty(txtPlayer)) {
                         txtPlayer.setText(actv.getText());
                     }
                 }
@@ -1142,7 +1185,7 @@ public class MatchView extends ScrollView
 
     private static void initCountries(final Context context, final TextView spCountry, final TextView txtPlayer, boolean bIsDoubles) {
         if ( spCountry == null ) { return; }
-        if ( spCountry instanceof CountryTextView ) {
+        if ( spCountry instanceof CountryTextView ac ) {
             int iSuggestAfterAtLeast = PreferenceValues.numberOfCharactersBeforeAutocompleteCountry(context);
 
             // tmp: fix old default from 3 to 1
@@ -1152,7 +1195,6 @@ public class MatchView extends ScrollView
                 RWValues.setNumber(PreferenceKeys.numberOfCharactersBeforeAutocompleteCountry, context, iSuggestAfterAtLeast);
             }
 
-            final CountryTextView ac = (CountryTextView) spCountry;
             ac.setThreshold(iSuggestAfterAtLeast);
             ac.setAutoCompleteLayoutResourceId(R.layout.expandable_match_selector_item);
             if ( txtPlayer != null ) {
@@ -1166,8 +1208,7 @@ public class MatchView extends ScrollView
 
                 if ( PreferenceValues.useCountries(context) /*&& (bIsDoubles == false)*/ ) {
                     // fill country if player is selected from autocomplete list with country code in it
-                    if (txtPlayer instanceof PlayerTextView) {
-                        final PlayerTextView ptv = (PlayerTextView) txtPlayer;
+                    if (txtPlayer instanceof PlayerTextView ptv) {
                         ptv.addListener(new CountryCodeCopier(ac));
                     }
                 }
@@ -1213,7 +1254,7 @@ public class MatchView extends ScrollView
         }
     }
     /** Invoked from EditFormat as well. For GSM this is 'nr of games to win set' */
-    public static void initGameEndScore(Context context, final Spinner spGameEndScore, int iGameEndPref, int iValueOffset, TextView refTxtSize, CheckBox cbStartTieBreakOnGameEarlyGSM) {
+    public static void initGameEndScore(Context context, final View spGameEndScore, int iGameEndPref, int iValueOffset, TextView refTxtSize, CheckBox cbStartTieBreakOnGameEarlyGSM) {
         if ( spGameEndScore == null ) { return; }
 
         List<String> list = new ArrayList<String>();
@@ -1228,37 +1269,50 @@ public class MatchView extends ScrollView
         final String sMORE = context.getResources().getString(R.string.uc_more);
         list.add(sMORE);
         final ArrayAdapter<String> dataAdapter = getStringArrayAdapter(context, list, refTxtSize);
-        spGameEndScore.setAdapter(dataAdapter);
-        spGameEndScore.setSelection(iSelectedIndex);
-        spGameEndScore.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        initSpinnerOrTIL_WithAdapterAndIndex(context, spGameEndScore, refTxtSize, list, iSelectedIndex);
+
+        AdapterView.OnItemSelectedListener onGameEndScoreSelectedListener = new AdapterView.OnItemSelectedListener() {
             @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (parent == spGameEndScore) {
-                    Object selectedItem = spGameEndScore.getSelectedItem();
-                    if ( selectedItem.toString().equals(sMORE)) {
-                        dataAdapter.remove(sMORE); // add it again after numbers have been added
-                        for (int i = position+2; i <= position + 101; i++) {
-                            dataAdapter.add("" + i);
-                        }
-                        dataAdapter.add(sMORE);
-                        dataAdapter.notifyDataSetChanged();
+                Object selectedItem = getSpinnerOrTIL_Value(spGameEndScore);
+                if (selectedItem.toString().equals(sMORE)) {
+                    dataAdapter.remove(sMORE); // add it again after numbers have been added
+                    for (int i = position + 2; i <= position + 101; i++) {
+                        dataAdapter.add("" + i);
                     }
-                    if ( Brand.isGameSetMatch() ) {
-                        boolean bAllowStartTiebreakOneGameEarly = true; //position + iValueOffset < GSMModel.NUMBER_OF_GAMES_TO_WIN_SET_DEFAULT;
-                        if ( cbStartTieBreakOnGameEarlyGSM != null ) {
-                            cbStartTieBreakOnGameEarlyGSM.setVisibility( bAllowStartTiebreakOneGameEarly ? View.VISIBLE : View.GONE);
-                        }
+                    dataAdapter.add(sMORE);
+                    dataAdapter.notifyDataSetChanged();
+                }
+                if (Brand.isGameSetMatch()) {
+                    boolean bAllowStartTiebreakOneGameEarly = true; //position + iValueOffset < GSMModel.NUMBER_OF_GAMES_TO_WIN_SET_DEFAULT;
+                    if (cbStartTieBreakOnGameEarlyGSM != null) {
+                        cbStartTieBreakOnGameEarlyGSM.setVisibility(bAllowStartTiebreakOneGameEarly ? View.VISIBLE : View.GONE);
                     }
                 }
             }
 
-            @Override public void onNothingSelected(AdapterView<?> parent) { }
-        });
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
+        };
+        if (spGameEndScore instanceof AdapterView adapterView) {
+            adapterView.setOnItemSelectedListener(onGameEndScoreSelectedListener);
+        } else if ( spGameEndScore instanceof TextInputLayout tilGameEndScore ) {
+            EditText editText = tilGameEndScore.getEditText();
+            if (editText instanceof AutoCompleteTextView autoCompleteTextView) {
+                autoCompleteTextView.setOnItemSelectedListener(onGameEndScoreSelectedListener); // does not seem to work, hence the following
+
+                autoCompleteTextView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                    @Override public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
+                        Log.w(TAG, "test");
+                        onGameEndScoreSelectedListener.onItemSelected(adapterView, view, position, id);
+                    }
+                });
+            }
+        }
     }
 
     public static final int MAX_NR_OF_GAMES_TO_WIN = 50;
     /** Invoked from EditFormat as well. For GSM this is number of sets to win match */
-    public static void initNumberOfGamesToWin(Context context, Spinner spNumberOfGamesToWin, int iNrOfGamesToWinPref, int max, TextView refTxtSize) {
-        if ( spNumberOfGamesToWin == null ) { return; }
+    public static void initNumberOfGamesToWin(Context context, View vNumberOfGamesToWin, int iNrOfGamesToWinPref, int max, TextView refTxtSize) {
+        if ( vNumberOfGamesToWin == null ) { return; }
         List<String> list = new ArrayList<String>();
         int iSelectedIndex = 0;
         for ( int iIdx=0; iIdx < max; iIdx++ ) {
@@ -1269,12 +1323,52 @@ public class MatchView extends ScrollView
             }
             list.add("" + iBestOf);
         }
-        ArrayAdapter<String> dataAdapter = getStringArrayAdapter(context, list, refTxtSize);
-        spNumberOfGamesToWin.setAdapter(dataAdapter);
-        spNumberOfGamesToWin.setSelection(iSelectedIndex);
+        initSpinnerOrTIL_WithAdapterAndIndex(context, vNumberOfGamesToWin, refTxtSize, list, iSelectedIndex);
     }
 
-    public static void initNumberOfServesPerPlayer(Context context, Spinner sp, int iCurrent, int iMin, int max, TextView txtRefTxtSize) {
+    private static void initSpinnerOrTIL_WithAdapterAndIndex(Context context, View vSpinnerOrTIL, TextView refTxtSize, List<String> list, int iSelectedIndex) {
+        ArrayAdapter<String> dataAdapter = getStringArrayAdapter(context, list, refTxtSize);
+        if ( vSpinnerOrTIL instanceof Spinner sp) {
+            sp.setAdapter(dataAdapter);
+            sp.setSelection(iSelectedIndex);
+        } else if ( vSpinnerOrTIL instanceof TextInputLayout til ) {
+            AutoCompleteTextView editText = (AutoCompleteTextView) til.getEditText();
+            String item = dataAdapter.getItem(iSelectedIndex);
+            editText.setText(item);
+            editText.setAdapter(dataAdapter);
+        }
+    }
+    private static String getSpinnerOrTIL_Value(View vSpinnerOrTIL) {
+        String text = "";
+        if ( vSpinnerOrTIL instanceof Spinner spinner ) {
+            text = spinner.getSelectedItem().toString();
+        } else if ( vSpinnerOrTIL instanceof TextInputLayout til) {
+            AutoCompleteTextView editText = (AutoCompleteTextView) til.getEditText();
+            text = editText.getText().toString();
+        }
+        return text.trim();
+    }
+    private static int getSpinnerOrTIL_selectedIndex(View vSpinnerOrTIL) {
+        int iIdx = -1;
+        if ( vSpinnerOrTIL instanceof Spinner spinner ) {
+            iIdx = spinner.getSelectedItemPosition();
+        } else if ( vSpinnerOrTIL instanceof TextInputLayout til) {
+            AutoCompleteTextView editText = (AutoCompleteTextView) til.getEditText();
+            String text = editText.getText().toString().trim(); // for enum, this will be a 'display' value
+            ListAdapter adapter = editText.getAdapter();
+            for (int i = 0; i < 20; i++) {
+                // TODO: does not work if some Enum values were disabled
+                Object item = adapter.getItem(i);
+                if ( String.valueOf(item).trim().equals(text)) {
+                    iIdx = i;
+                    break;
+                }
+            }
+        }
+        return iIdx;
+    }
+
+    public static void initNumberOfServesPerPlayer(Context context, View sp, int iCurrent, int iMin, int max, TextView txtRefTxtSize) {
         if ( sp == null ) { return; }
         List<String> list = new ArrayList<String>();
         int iSelectedIndex = 0;
@@ -1284,13 +1378,11 @@ public class MatchView extends ScrollView
             }
             list.add("" + iIdx);
         }
-        ArrayAdapter<String> dataAdapter = getStringArrayAdapter(context, list, txtRefTxtSize);
-        sp.setAdapter(dataAdapter);
-        sp.setSelection(iSelectedIndex);
+        initSpinnerOrTIL_WithAdapterAndIndex(context, sp, txtRefTxtSize, list, iSelectedIndex);
     }
 
     private void initForEasyClearingFields() {
-        TextView lblPlayersD = (TextView) findViewById(R.id.lblPlayersD);
+        TextView lblPlayersD = findViewById(R.id.lblPlayersD);
         if ( lblPlayersD != null ) {
             lblPlayersD.setOnLongClickListener(new OnLongClickListener() {
                 @Override public boolean onLongClick(View view) {
@@ -1299,7 +1391,7 @@ public class MatchView extends ScrollView
                 }
             });
         }
-        TextView lblPlayersS = (TextView) findViewById(R.id.lblPlayersS);
+        TextView lblPlayersS = findViewById(R.id.lblPlayersS);
         if ( lblPlayersS != null ) {
             lblPlayersS.setOnLongClickListener(new OnLongClickListener() {
                 @Override public boolean onLongClick(View view) {
@@ -1308,7 +1400,7 @@ public class MatchView extends ScrollView
                 }
             });
         }
-        TextView lblCountries = (TextView) findViewById(R.id.lblCountries);
+        TextView lblCountries = findViewById(R.id.lblCountries);
         if ( lblCountries != null ) {
             lblCountries.setOnLongClickListener(new OnLongClickListener() {
                 @Override public boolean onLongClick(View view) {
@@ -1346,12 +1438,14 @@ public class MatchView extends ScrollView
         }
     }
 
+/*
     DoublesServeSequence getDoublesServeSequence() {
         if ( (spDoublesServeSequence != null) && (spDoublesServeSequence.getVisibility() != View.GONE) ) {
             return DoublesServeSequence.values()[spDoublesServeSequence.getSelectedItemPosition()];
         }
         return DoublesServeSequence.NA;
     }
+*/
 
     /** uses Model */
     Intent getIntent(String sSource, String sSourceID, boolean bBackPressed, boolean bIsEditMatch) {
@@ -1373,14 +1467,13 @@ public class MatchView extends ScrollView
             if ( txt == null ) { continue; }
             if ( txt.getText().toString().trim().length() == 0 ){
                 //txt.setError(getString(msg_enter_player_names)); // To aggressive
-                txt.setHint(msg_enter_player_names);
+                MaterialUtil.setFieldMessage((EditText) txt, getContext().getString(msg_enter_player_names));
                 if ( bBackPressed == false ) {
                     Toast.makeText(getContext(), msg_enter_player_names, Toast.LENGTH_SHORT).show();
                 }
                 return null;
             } else {
-                txt.setError(null);
-                txt.setHint(null);
+                MaterialUtil.setFieldMessage((EditText) txt, null);
             }
         }
         // get values from either a NumberPicker or Spinner element
@@ -1390,40 +1483,54 @@ public class MatchView extends ScrollView
             iNrOfPoints2Win = npGameEndScore.getValue();
         } else
 */
-        if ( spGameEndScore != null ) {
-            iNrOfPoints2Win = Integer.parseInt(spGameEndScore.getSelectedItem().toString().trim());
+        if ( vGameEndScore != null ) {
+          //String s = spGameEndScore.getSelectedItem().toString().trim();
+            String s = getSpinnerOrTIL_Value(vGameEndScore);
+            iNrOfPoints2Win = Integer.parseInt(s);
         }
 
         int iNrOfGamesToWinMatch = PreferenceValues.numberOfGamesToWinMatch(getContext()); // TODO: test for both spinner and numberpicker
         /*if ( npNumberOfGamesToWin != null ) {
             iNrOfGamesToWinMatch = (npNumberOfGamesToWin.getValue() + 1);
         } else*/
-        if ( spNumberOfGamesToWin != null ) {
-            iNrOfGamesToWinMatch = (Integer.parseInt(spNumberOfGamesToWin.getSelectedItem().toString()) + 1) / 2;
-        }
+        String text = String.valueOf(iNrOfGamesToWinMatch);
+               text = getSpinnerOrTIL_Value(vNumberOfGamesToWin);
+        iNrOfGamesToWinMatch = (Integer.parseInt(text) + 1) / 2;
+
         Intent intent = new Intent();
         Model model = ModelFactory.getTemp("To return match json with chosen options");
-        //Model model = ModelFactory.getModel(Brand.getSport()); // 2022-10-04 not using getTemp() here anymore. The additionalsettings are
+        //Model model = ModelFactory.getModel(Brand.getSport()); // 2022-10-04 not using getTemp() here anymore. The additional settings are
         fillModel(/*iNrOfPoints2Win, iNrOfGamesToWinMatch*/ model);
-        if ( model instanceof GSMModel ) {
-            GSMModel gsmModel = (GSMModel) model;
+        if ( model instanceof GSMModel gsmModel ) {
             gsmModel.setNrOfPointsToWinGame(iNrOfPoints2Win);
             gsmModel.setNrOfGamesToWinMatch(iNrOfGamesToWinMatch);
-            if ( (spNonFinalSetFinish != null) && (spNonFinalSetFinish.getVisibility() != View.GONE) && ( spNonFinalSetFinish.getSelectedItemPosition() != -1) ) {
-                NonFinalSetFinish nfsf = NonFinalSetFinish.values()[spNonFinalSetFinish.getSelectedItemPosition()];
-                gsmModel.setNonFinalSetFinish(nfsf);
+            if ( (spNonFinalSetFinish != null) && (spNonFinalSetFinish.getVisibility() != View.GONE) ) {
+                int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spNonFinalSetFinish);
+                if ( iSelectedItemPosition != -1 ) {
+                    NonFinalSetFinish nfsf = NonFinalSetFinish.values()[iSelectedItemPosition];
+                    gsmModel.setNonFinalSetFinish(nfsf);
+                }
             }
-            if ( (spFinalSetFinish != null) && (spFinalSetFinish.getVisibility() != View.GONE) && ( spFinalSetFinish.getSelectedItemPosition() != -1) ) {
-                FinalSetFinish fsf = FinalSetFinish.values()[spFinalSetFinish.getSelectedItemPosition()];
-                gsmModel.setFinalSetFinish(fsf);
+            if ( (spFinalSetFinish != null) && (spFinalSetFinish.getVisibility() != View.GONE) ) {
+                int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spFinalSetFinish);
+                if ( iSelectedItemPosition != -1 ) {
+                    FinalSetFinish fsf = FinalSetFinish.values()[iSelectedItemPosition];
+                    gsmModel.setFinalSetFinish(fsf);
+                }
             }
-            if ( (spNewBalls != null) && (spNewBalls.getVisibility() != View.GONE) && ( spNewBalls.getSelectedItemPosition() != -1) ) {
-                NewBalls fsf = NewBalls.values()[spNewBalls.getSelectedItemPosition()];
-                gsmModel.setNewBalls(fsf);
+            if ( (spNewBalls != null) && (spNewBalls.getVisibility() != View.GONE) ) {
+                int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spNewBalls);
+                if ( iSelectedItemPosition != -1 ) {
+                    NewBalls fsf = NewBalls.values()[iSelectedItemPosition];
+                    gsmModel.setNewBalls(fsf);
+                }
             }
             if ( spUseGoldenPoint != null) {
-                GoldenPointFormat goldenPointFormat = GoldenPointFormat.values()[spUseGoldenPoint.getSelectedItemPosition()];
-                gsmModel.setGoldenPointFormat(goldenPointFormat);
+                int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spUseGoldenPoint);
+                if ( iSelectedItemPosition != -1 ) {
+                    GoldenPointFormat goldenPointFormat = GoldenPointFormat.values()[iSelectedItemPosition];
+                    gsmModel.setGoldenPointFormat(goldenPointFormat);
+                }
             }
             gsmModel.setStartTiebreakOneGameEarly(   cbStartTieBreakOnGameEarlyGSM!= null
                                                   && cbStartTieBreakOnGameEarlyGSM.getVisibility() == View.VISIBLE
@@ -1444,6 +1551,7 @@ public class MatchView extends ScrollView
 
         return intent;
     }
+
 
     private void fillModel(/*int iNrOfPoints2Win, int iNrOfGamesToWinMatch*/Model m) {
         if ( m_bIsDoubles == false ) {
@@ -1503,29 +1611,45 @@ public class MatchView extends ScrollView
         if ( txtCourt != null ) {
             m.setCourt(txtCourt.getTextAndPersist().toString());
         }
-        if ( (spTieBreakFormat != null) && (spTieBreakFormat.getVisibility() != View.GONE) && ( spTieBreakFormat.getSelectedItemPosition() != -1) ) {
-            TieBreakFormat tbf = TieBreakFormat.values()[spTieBreakFormat.getSelectedItemPosition()];
-            m.setTiebreakFormat(tbf);
+        if ((spTieBreakFormat != null) && (spTieBreakFormat.getVisibility() != View.GONE)) {
+            int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spTieBreakFormat);
+            if (iSelectedItemPosition != -1) {
+                TieBreakFormat tbf = TieBreakFormat.values()[iSelectedItemPosition];
+                m.setTiebreakFormat(tbf);
+            }
         }
 
-        if ( (spHandicap != null) && (spHandicap.getVisibility() != View.GONE) && (spHandicap.getSelectedItemPosition() != -1) ) {
-            HandicapFormat hdc = HandicapFormat.values()[spHandicap.getSelectedItemPosition()];
-            m.setHandicapFormat(hdc);
+        if ( (spHandicap != null) && (spHandicap.getVisibility() != View.GONE) ) {
+            int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spHandicap);
+            if (iSelectedItemPosition != -1) {
+                HandicapFormat hdc = HandicapFormat.values()[iSelectedItemPosition];
+                m.setHandicapFormat(hdc);
+            }
         }
         if ( Brand.isRacketlon() && spDisciplineStart != null ) {
             RacketlonModel rm = (RacketlonModel) m;
-            Sport sport = Sport.values()[spDisciplineStart.getSelectedItemPosition()];
-            if ( sport.equals(Sport.Tabletennis) == false ) {
-                rm.setDiscipline(0, sport);
+            int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spDisciplineStart);
+            if (iSelectedItemPosition != -1) {
+                Sport sport = Sport.values()[iSelectedItemPosition];
+                if ( sport.equals(Sport.Tabletennis) == false ) {
+                    rm.setDiscipline(0, sport);
+                }
             }
         }
         if ( Brand.isTabletennis() && (spNumberOfServesPerPlayer != null) ) {
-            int iNrOfServesPerPlayer = Integer.parseInt(spNumberOfServesPerPlayer.getSelectedItem().toString());
-            m.setNrOfServesPerPlayer(iNrOfServesPerPlayer);
+            int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spNumberOfServesPerPlayer);
+            String sSelectedValue = getSpinnerOrTIL_Value(spNumberOfServesPerPlayer);
+            if (iSelectedItemPosition != -1) {
+                int iNrOfServesPerPlayer = Integer.parseInt(sSelectedValue);
+                m.setNrOfServesPerPlayer(iNrOfServesPerPlayer);
+            }
         }
-        if ( (spAnnouncementLanguage != null) && (spAnnouncementLanguage.getVisibility() != View.GONE) && (spAnnouncementLanguage.getSelectedItemPosition() != -1) ) {
-            AnnouncementLanguage languageNew = AnnouncementLanguage.values()[spAnnouncementLanguage.getSelectedItemPosition()];
-            PreferenceValues.setAnnouncementLanguage(languageNew, getContext());
+        if ( (spAnnouncementLanguage != null) && (spAnnouncementLanguage.getVisibility() != View.GONE) ) {
+            int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spAnnouncementLanguage);
+            if (iSelectedItemPosition != -1) {
+                AnnouncementLanguage languageNew = AnnouncementLanguage.values()[iSelectedItemPosition];
+                PreferenceValues.setAnnouncementLanguage(languageNew, getContext());
+            }
         }
 
         getValueFromSelectListOrToggleAndStoreAsPref(getContext(), cbWarmupDuration, spWarmupDuration, PreferenceKeys.timerWarmup           , PreferenceValues.getWarmupDuration(getContext()));
@@ -1550,8 +1674,11 @@ public class MatchView extends ScrollView
         if ( m_bIsDoubles ) {
             if ( (spDoublesServeSequence != null) && (spDoublesServeSequence.getVisibility() != View.GONE) ) {
                 if ( Brand.supportsDoubleServeSequence() ) {
-                    DoublesServeSequence dss = DoublesServeSequence.values()[spDoublesServeSequence.getSelectedItemPosition()];
-                    m.setDoublesServeSequence(dss);
+                    int iSelectedItemPosition = getSpinnerOrTIL_selectedIndex(spDoublesServeSequence);
+                    if ( iSelectedItemPosition != -1 ) {
+                        DoublesServeSequence dss = DoublesServeSequence.values()[iSelectedItemPosition];
+                        m.setDoublesServeSequence(dss);
+                    }
                 }
             }
             if ( (txtPlayerA2 != null) && (txtPlayerB2 != null) ) {
@@ -1579,9 +1706,9 @@ public class MatchView extends ScrollView
         }
     }
 
-    public static void getValueFromSelectListOrToggleAndStoreAsPref(Context ctx, ToggleButton cbDuration, Spinner spDuration, PreferenceKeys prefKey, int iCurrentPrefValue) {
+    public static void getValueFromSelectListOrToggleAndStoreAsPref(Context ctx, ToggleButton cbDuration, View spDuration, PreferenceKeys prefKey, int iCurrentPrefValue) {
         if ( (spDuration != null) && (spDuration.getVisibility() != View.GONE) ) {
-            String sDuration = (String) spDuration.getSelectedItem();
+            String sDuration = getSpinnerOrTIL_Value(spDuration);
             if ( StringUtil.isNotEmpty(sDuration) ) {
                 int iDuration = Integer.parseInt(sDuration);
                 if ( iDuration != iCurrentPrefValue) {

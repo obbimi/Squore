@@ -17,7 +17,7 @@ buildscript {
         //classpath "com.android.tools.build:gradle:7.4.2" // almost succeeds
         //classpath "com.android.tools.build:gradle:8.4.2" // requires gradle 8.7 in wrapper
         //classpath 'com.android.tools.build:gradle:8.11.1'
-        classpath 'com.android.tools.build:gradle:9.4.1'
+        classpath 'com.android.tools.build:gradle:9.5.3'
         classpath 'org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.10'
         // requires android-studio 2024.2, does not work with the 2023.3.1 version
         // NOTE: Resource IDs will be non-final by default in Android Gradle Plugin version 8.0, avoid using them in switch case statements
@@ -107,7 +107,7 @@ android {
         }
     }
     flavorDimensions "devicetype" // actual flavors use camelCase with first letter lowercase
-    def versionCodeXXX = 603
+    def versionCodeXXX = 604
     def versionNameXDotYY = "4.62"
 
     // if moving to >=35, be aware of layout 'sliding under' status bar (android 15 'feature' wanting to use more of the screen)
@@ -184,11 +184,11 @@ dependencies {
 
     implementation 'com.google.android.material:material:1.14.0'
 
-    implementation 'androidx.datastore:datastore-preferences:1.2.1' // TODO: migrate from SharedPreferences to DataStore
+    implementation 'androidx.datastore:datastore-preferences:1.3.0' // TODO: migrate from SharedPreferences to DataStore
 
-    //implementation "androidx.compose.material3:material3:1.3.1"
-    //implementation "androidx.compose.material3:material3-window-size-class:1.3.1"
-    //implementation "androidx.compose.material3:material3-adaptive-navigation-suite:1.4.0-alpha07"
+    //implementation "androidx.compose.material3:material3:1.5.0"
+    //implementation "androidx.compose.material3:material3-window-size-class:1.5.0"
+    //implementation "androidx.compose.material3:material3-adaptive-navigation-suite:1.5.0"
 
     //implementation project(':AndroidBase')
     implementation 'com.doubleyellow:AndroidBase@aar'
@@ -216,9 +216,9 @@ dependencies {
     implementation 'androidx.core:core-splashscreen:1.2.0'
 
     // ChromeCast (new with Custom Receiver)
-    phoneTabletPre24Implementation 'com.google.android.gms:play-services-cast-framework:22.3.1'
-    phoneTabletPost25Implementation 'com.google.android.gms:play-services-cast-framework:22.3.1'
-    wearOsImplementation 'com.google.android.gms:play-services-cast-framework:22.3.1'
+    phoneTabletPre24Implementation 'com.google.android.gms:play-services-cast-framework:23.0.0'
+    phoneTabletPost25Implementation 'com.google.android.gms:play-services-cast-framework:23.0.0'
+    wearOsImplementation 'com.google.android.gms:play-services-cast-framework:23.0.0'
     // wearOs can not cast but to run it still needs 'Implementation' to not have 'ClassNotFound' exceptions
 
     // allow communication between handheld device and wearable

@@ -41,58 +41,61 @@
             android:layout_alignParentTop="true"
             android:inputType="none"
             android:text="@string/lbl_players"
-            android:textAppearance="?android:attr/textAppearanceLarge"
-            android:textSize="@dimen/txt_medium" />
+            android:textAppearance="@style/TextAppearance.SB.SectionLabel" />
 
-        <com.doubleyellow.scoreboard.view.PlayerTextView
-            android:id="@id/match_playerA"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_match_playerA"
+            style="?attr/textInputOutlinedDenseStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
-            android:layout_gravity="center_horizontal"
             android:layout_marginStart="@dimen/sb_playername_leftpadding"
             android:layout_marginBottom="@dimen/sb_playername_leftpadding"
             android:layout_toEndOf="@id/lblPlayersS"
-            android:background="@drawable/button_dark"
-            android:hint="@string/lbl_player_A"
-            android:imeOptions="actionNext"
-            android:maxLines="1"
-            android:nextFocusDown="@+id/match_playerB"
-            android:singleLine="true"
-            android:tag="item"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/txt_small"
-            app:layout_widthPercent="60%" />
+            app:layout_widthPercent="60%">
+            <com.doubleyellow.scoreboard.view.PlayerTextView
+                style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                android:id="@id/match_playerA"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/lbl_player_A"
+                android:imeOptions="actionNext"
+                android:maxLines="1"
+                android:nextFocusDown="@+id/match_playerB"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <com.doubleyellow.scoreboard.view.PlayerTextView
-            android:id="@id/match_playerB"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_match_playerB"
+            style="?attr/textInputOutlinedDenseStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/match_playerA"
-            android:layout_alignStart="@id/match_playerA"
-            android:layout_alignEnd="@id/match_playerA"
-            android:layout_gravity="center_horizontal"
+            android:layout_below="@+id/til_match_playerA"
+            android:layout_alignStart="@+id/til_match_playerA"
+            android:layout_alignEnd="@+id/til_match_playerA"
             android:layout_marginTop="@dimen/sb_playername_leftpadding"
-            android:layout_marginBottom="@dimen/sb_playername_leftpadding"
-            android:background="@drawable/button_dark"
-            android:hint="@string/lbl_player_B"
-            android:imeOptions="actionNext"
-            android:maxLines="1"
-            android:nextFocusDown="@+id/match_countryA"
-            android:singleLine="true"
-            android:tag="item"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/txt_small" />
+            android:layout_marginBottom="@dimen/sb_playername_leftpadding">
+            <com.doubleyellow.scoreboard.view.PlayerTextView
+                style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                android:id="@id/match_playerB"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/lbl_player_B"
+                android:imeOptions="actionNext"
+                android:maxLines="1"
+                android:nextFocusDown="@+id/match_countryA"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <Button
             android:id="@+id/match_colorA"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignTop="@id/match_playerA"
-            android:layout_alignBottom="@id/match_playerA"
+            android:layout_alignTop="@+id/til_match_playerA"
+            android:layout_alignBottom="@+id/til_match_playerA"
             android:layout_alignParentEnd="true"
             android:layout_marginStart="@dimen/sb_playername_leftpadding"
-            android:layout_toEndOf="@id/match_playerA"
+            android:layout_toEndOf="@+id/til_match_playerA"
             android:hint="@string/lbl_color_A"
             android:tag="item"
             android:textSize="@dimen/txt_smaller" />
@@ -101,11 +104,11 @@
             android:id="@+id/match_colorB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignTop="@id/match_playerB"
-            android:layout_alignBottom="@id/match_playerB"
+            android:layout_alignTop="@+id/til_match_playerB"
+            android:layout_alignBottom="@+id/til_match_playerB"
             android:layout_alignParentEnd="true"
             android:layout_marginStart="@dimen/sb_playername_leftpadding"
-            android:layout_toEndOf="@id/match_playerB"
+            android:layout_toEndOf="@+id/til_match_playerB"
             android:hint="@string/lbl_color_B"
             android:tag="item"
             android:textSize="@dimen/txt_smaller" />
@@ -126,108 +129,117 @@
             android:layout_alignParentTop="true"
             android:inputType="none"
             android:text="@string/lbl_players"
-            android:textAppearance="?android:attr/textAppearanceLarge"
-            android:textSize="@dimen/txt_medium" />
+            android:textAppearance="@style/TextAppearance.SB.SectionLabel" />
 
-        <com.doubleyellow.scoreboard.view.PlayerTextView
-            android:id="@+id/match_playerA1"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_match_playerA1"
+            style="?attr/textInputOutlinedDenseStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
-            android:layout_gravity="center_horizontal"
             android:layout_marginStart="@dimen/sb_playername_leftpadding"
             android:layout_marginBottom="@dimen/sb_playername_leftpadding"
             android:layout_toEndOf="@id/lblPlayersD"
-            android:background="@drawable/button_dark"
-            android:hint="@string/lbl_playerA1"
-            android:imeOptions="actionNext"
-            android:maxLines="1"
-            android:nextFocusDown="@+id/match_playerA2"
-            android:singleLine="true"
-            android:tag="item"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/txt_small"
-            app:layout_widthPercent="60%" />
+            app:layout_widthPercent="60%">
+            <com.doubleyellow.scoreboard.view.PlayerTextView
+                style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                android:id="@+id/match_playerA1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/lbl_playerA1"
+                android:imeOptions="actionNext"
+                android:maxLines="1"
+                android:nextFocusDown="@+id/match_playerA2"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <com.doubleyellow.scoreboard.view.PlayerTextView
-            android:id="@id/match_playerA2"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_match_playerA2"
+            style="?attr/textInputOutlinedDenseStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/match_playerA1"
-            android:layout_alignStart="@id/match_playerA1"
-            android:layout_alignEnd="@id/match_playerA1"
-            android:layout_gravity="center_horizontal"
+            android:layout_below="@+id/til_match_playerA1"
+            android:layout_alignStart="@+id/til_match_playerA1"
+            android:layout_alignEnd="@+id/til_match_playerA1"
             android:layout_marginTop="@dimen/sb_playername_leftpadding"
-            android:layout_marginBottom="@dimen/sb_playername_leftpadding"
-            android:background="@drawable/button_dark"
-            android:hint="@string/lbl_playerA2"
-            android:imeOptions="actionNext"
-            android:maxLines="1"
-            android:nextFocusDown="@+id/match_playerB1"
-            android:singleLine="true"
-            android:tag="item"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/txt_small" />
+            android:layout_marginBottom="@dimen/sb_playername_leftpadding">
+            <com.doubleyellow.scoreboard.view.PlayerTextView
+                style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                android:id="@id/match_playerA2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/lbl_playerA2"
+                android:imeOptions="actionNext"
+                android:maxLines="1"
+                android:nextFocusDown="@+id/match_playerB1"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
             android:id="@+id/match_splitterD"
             android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_below="@id/match_playerA2"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:layout_below="@+id/til_match_playerA2"
             android:layout_alignParentEnd="true"
             android:layout_toEndOf="@id/lblPlayersD"
             android:background="@drawable/border_dark"
             android:orientation="horizontal" />
 
-        <com.doubleyellow.scoreboard.view.PlayerTextView
-            android:id="@id/match_playerB1"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_match_playerB1"
+            style="?attr/textInputOutlinedDenseStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/match_splitterD"
-            android:layout_alignStart="@id/match_playerA2"
-            android:layout_alignEnd="@id/match_playerA2"
-            android:layout_gravity="center_horizontal"
+            android:layout_alignStart="@+id/til_match_playerA2"
+            android:layout_alignEnd="@+id/til_match_playerA2"
             android:layout_marginTop="@dimen/sb_playername_leftpadding"
-            android:layout_marginBottom="@dimen/sb_playername_leftpadding"
-            android:background="@drawable/button_dark"
-            android:hint="@string/lbl_playerB1"
-            android:imeOptions="actionNext"
-            android:maxLines="1"
-            android:nextFocusDown="@+id/match_playerB2"
-            android:singleLine="true"
-            android:tag="item"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/txt_small" />
+            android:layout_marginBottom="@dimen/sb_playername_leftpadding">
+            <com.doubleyellow.scoreboard.view.PlayerTextView
+                style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                android:id="@id/match_playerB1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/lbl_playerB1"
+                android:imeOptions="actionNext"
+                android:maxLines="1"
+                android:nextFocusDown="@+id/match_playerB2"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <com.doubleyellow.scoreboard.view.PlayerTextView
-            android:id="@id/match_playerB2"
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_match_playerB2"
+            style="?attr/textInputOutlinedDenseStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/match_playerB1"
-            android:layout_alignStart="@id/match_playerB1"
-            android:layout_alignEnd="@id/match_playerB1"
-            android:layout_gravity="center_horizontal"
+            android:layout_below="@+id/til_match_playerB1"
+            android:layout_alignStart="@+id/til_match_playerB1"
+            android:layout_alignEnd="@+id/til_match_playerB1"
             android:layout_marginTop="@dimen/sb_playername_leftpadding"
-            android:layout_marginBottom="@dimen/sb_playername_leftpadding"
-            android:background="@drawable/button_dark"
-            android:hint="@string/lbl_playerB2"
-            android:imeOptions="actionNext"
-            android:maxLines="1"
-            android:nextFocusDown="@+id/match_countryA"
-            android:singleLine="true"
-            android:tag="item"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/txt_small" />
+            android:layout_marginBottom="@dimen/sb_playername_leftpadding">
+            <com.doubleyellow.scoreboard.view.PlayerTextView
+                style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                android:id="@id/match_playerB2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/lbl_playerB2"
+                android:imeOptions="actionNext"
+                android:maxLines="1"
+                android:nextFocusDown="@+id/match_countryA"
+                android:singleLine="true" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <Button
             android:id="@+id/match_colorA12"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignTop="@id/match_playerA1"
-            android:layout_alignBottom="@id/match_playerA2"
+            android:layout_alignTop="@+id/til_match_playerA1"
+            android:layout_alignBottom="@+id/til_match_playerA2"
             android:layout_alignParentEnd="true"
             android:layout_marginStart="@dimen/sb_playername_leftpadding"
-            android:layout_toEndOf="@id/match_playerA1"
+            android:layout_toEndOf="@+id/til_match_playerA1"
             android:hint="@string/lbl_color_A"
             android:tag="item"
             android:textSize="@dimen/txt_smaller" />
@@ -236,11 +248,11 @@
             android:id="@+id/match_colorB12"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignTop="@id/match_playerB1"
-            android:layout_alignBottom="@id/match_playerB2"
+            android:layout_alignTop="@+id/til_match_playerB1"
+            android:layout_alignBottom="@+id/til_match_playerB2"
             android:layout_alignParentEnd="true"
             android:layout_marginStart="@dimen/sb_playername_leftpadding"
-            android:layout_toEndOf="@id/match_playerB1"
+            android:layout_toEndOf="@+id/til_match_playerB1"
             android:hint="@string/lbl_color_B"
             android:tag="item"
             android:textSize="@dimen/txt_smaller" />
@@ -255,57 +267,58 @@
 
         <TextView
             android:id="@+id/lblClubs"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:inputType="none"
             android:text="@string/lbl_clubs"
-            android:textAppearance="?android:attr/textAppearanceLarge"
-            android:textSize="@dimen/txt_medium" />
+            android:textAppearance="@style/TextAppearance.SB.SectionLabel" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
+            android:layout_weight="3"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.doubleyellow.scoreboard.view.PreferenceACTextView
-                android:id="@+id/match_clubA"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_clubA"
+                style="?attr/textInputOutlinedDenseStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_margin="@dimen/sb_playername_leftpadding"
-                android:background="@drawable/button_dark"
-                android:hint="@string/lbl_club_A"
-                android:imeOptions="actionNext"
-                android:maxLines="1"
-                android:nextFocusDown="@+id/match_clubB"
-                android:paddingStart="@dimen/sb_playername_leftpadding"
-                android:paddingEnd="@dimen/sb_playername_leftpadding"
-                android:singleLine="true"
-                android:tag="item"
-                android:textCursorDrawable="@null"
-                android:textSize="@dimen/txt_small"
-                dy:PreferenceKeys="clubList,clubListLastA"
-                dy:defaultACValues="@string/emptyList_default" />
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_clubA"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_club_A"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/match_clubB"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="clubList,clubListLastA"
+                    dy:defaultACValues="@string/emptyList_default" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <com.doubleyellow.scoreboard.view.PreferenceACTextView
-                android:id="@+id/match_clubB"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_clubB"
+                style="?attr/textInputOutlinedDenseStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_margin="@dimen/sb_playername_leftpadding"
-                android:background="@drawable/button_dark"
-                android:hint="@string/lbl_club_B"
-                android:imeOptions="actionNext"
-                android:maxLines="1"
-                android:nextFocusDown="@+id/spNumberOfGamesToWin"
-                android:paddingStart="@dimen/sb_playername_leftpadding"
-                android:paddingEnd="@dimen/sb_playername_leftpadding"
-                android:singleLine="true"
-                android:tag="item"
-                android:textCursorDrawable="@null"
-                android:textSize="@dimen/txt_small"
-                dy:PreferenceKeys="clubList,clubListLastX"
-                dy:defaultACValues="@string/emptyList_default" />
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_clubB"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_club_B"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/spNumberOfGamesToWin"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="clubList,clubListLastX"
+                    dy:defaultACValues="@string/emptyList_default" />
+            </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
     </LinearLayout>
 
@@ -318,60 +331,63 @@
 
         <TextView
             android:id="@+id/lblCountries"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="wrap_content"
             android:inputType="none"
             android:text="@string/lbl_countries"
-            android:textAppearance="?android:attr/textAppearanceLarge"
-            android:textSize="@dimen/txt_medium" />
+            android:textAppearance="@style/TextAppearance.SB.SectionLabel" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
+            android:layout_weight="3"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.doubleyellow.android.view.CountryTextView
-                android:id="@+id/match_countryA"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_countryA"
+                style="?attr/textInputOutlinedDenseStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_margin="@dimen/sb_playername_leftpadding"
-                android:background="@drawable/button_dark"
-                android:hint="@string/lbl_country_A"
-                android:imeOptions="actionNext"
-                android:maxLines="1"
-                android:nextFocusDown="@+id/match_countryB"
-                android:paddingStart="@dimen/sb_playername_leftpadding"
-                android:paddingEnd="@dimen/sb_playername_leftpadding"
-                android:singleLine="true"
-                android:tag="item"
-                android:textCursorDrawable="@null"
-                android:textSize="@dimen/txt_small" />
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.android.view.CountryTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_countryA"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_country_A"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/match_countryB"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <com.doubleyellow.android.view.CountryTextView
-                android:id="@+id/match_countryB"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_countryB"
+                style="?attr/textInputOutlinedDenseStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_margin="@dimen/sb_playername_leftpadding"
-                android:background="@drawable/button_dark"
-                android:hint="@string/lbl_country_B"
-                android:imeOptions="actionNext"
-                android:maxLines="1"
-                android:nextFocusDown="@+id/spNumberOfGamesToWin"
-                android:paddingStart="@dimen/sb_playername_leftpadding"
-                android:paddingEnd="@dimen/sb_playername_leftpadding"
-                android:singleLine="true"
-                android:tag="item"
-                android:textCursorDrawable="@null"
-                android:textSize="@dimen/txt_small" />
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.android.view.CountryTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_countryB"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_country_B"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/spNumberOfGamesToWin"
+                    android:singleLine="true" />
+            </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/match_splitterF"
         android:layout_width="match_parent"
-        android:layout_height="2dp"
+        android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
         android:layout_below="@id/ll_match_countries"
         android:background="@drawable/border_dark"
         android:orientation="horizontal" />
@@ -388,12 +404,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/pref_MatchFormat"
-            android:textAppearance="?android:attr/textAppearanceLarge"
-            android:textSize="@dimen/txt_medium" />
+            android:textAppearance="@style/TextAppearance.SB.SectionLabel" />
 
         <LinearLayout
             android:id="@+id/llPoints"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="horizontal"
@@ -401,7 +416,9 @@
 
             <ToggleButton
                 android:id="@+id/tbBestOf_or_TotalOf"
-                android:layout_width="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_width="0dp"
+                android:layout_weight="2"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:textOff="@string/best_of_x_games_to_y_1"
@@ -416,64 +433,77 @@
                                 android:text="@string/best_of_x_games_to_y_1"
                                 android:textSize="@dimen/txt_small" />
             -->
+
+<!--
+            style="?attr/textInputOutlinedDenseStyle" # no dropdown
+            style="?attr/textInputFilledExposedDropdownMenuStyle"
+            style="?attr/materialButtonOutlinedStyle"
+            style="?attr/textInputOutlinedExposedDropdownMenuStyle" # MOST PROMISING
+            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.ExposedDropdownMenu" ==> list_item.xml # has dropdown
+            style="?attr/textInputFilledExposedDropdownMenuStyle" # has dropdown arrow
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            inputType=none is to have only select behavior
+-->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spNumberOfGamesToWin"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="0dp"
+                android:layout_weight="2"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/spGameEndScore"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+
+<!--
             <Spinner
                 android:id="@+id/spNumberOfGamesToWin"
-                android:layout_width="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_width="0dp"
+                android:layout_weight="2"
                 android:layout_height="wrap_content"
                 android:nextFocusDown="@+id/spGameEndScore"
                 android:orientation="vertical" />
+-->
 
             <TextView
                 android:id="@+id/lblMatch_GamesTo"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="2"
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:text="@string/best_of_x_games_to_y_2__Default"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spGameEndScore"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="0dp"
+                android:layout_weight="2"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/useHandInHandOutScoring"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spGameEndScore"
-                android:layout_width="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_width="0dp"
+                android:layout_weight="2"
                 android:layout_height="wrap_content"
                 android:nextFocusDown="@+id/useHandInHandOutScoring"
                 android:orientation="vertical" />
+-->
         </LinearLayout>
-        <!--
-                <LinearLayout
-                        android:orientation="horizontal"
-                        android:gravity="right|center"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-                    <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginRight="2dp"
-                            android:text="@string/best_of_x_games_to_y_1"
-                            android:id="@+id/lblMatch_BestOf"/>
-
-                    &lt;!&ndash;style="@style/DYNonHolo"&ndash;&gt;
-                    <NumberPicker
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/npNumberOfGamesToWin"
-                            android:nextFocusDown="@+id/npGameEndScore"
-                            android:layoutMode="opticalBounds"
-                            android:orientation="vertical"/>
-                    <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/best_of_x_games_to_y_2__Default"
-                            android:layout_margin="2dp"
-                            android:id="@+id/lblMatch_GamesTo"/>
-                    <NumberPicker
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:id="@+id/npGameEndScore"
-                            android:nextFocusDown="@+id/useHandInHandOutScoring"
-                            android:orientation="vertical"
-                            />
-                </LinearLayout>
-        -->
         <LinearLayout
             android:id="@+id/ll_doubleServeSequence"
             android:layout_width="match_parent"
@@ -490,13 +520,29 @@
                 android:text="@string/sb_doublesServeSequence"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spDoublesServeSequence"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/useHandInHandOutScoring"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spDoublesServeSequence"
+                android:layout_margin="4dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:nextFocusDown="@+id/useHandInHandOutScoring"
                 android:orientation="vertical" />
+-->
         </LinearLayout>
 
         <LinearLayout
@@ -509,19 +555,37 @@
 
             <TextView
                 android:id="@+id/lblTieBreakFormat"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:text="@string/sb_tiebreak"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spTieBreakFormat"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="0dp"
+                android:layout_weight="3"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/spWarmupDuration"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spTieBreakFormat"
+                android:layout_margin="4dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:nextFocusDown="@+id/spWarmupDuration"
                 android:orientation="vertical" />
+-->
         </LinearLayout>
 
         <CheckBox
@@ -537,7 +601,7 @@
 
         <LinearLayout
             android:id="@+id/llNonFinalSetFinish"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="horizontal"
@@ -545,23 +609,41 @@
 
             <TextView
                 android:id="@+id/lblNonFinalSetFinish"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:text="@string/sb_NonFinalSetFinish"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spNonFinalSetFinish"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="0dp"
+                android:layout_weight="3"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/spFinalSetFinish"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spNonFinalSetFinish"
+                android:layout_margin="4dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:nextFocusDown="@+id/spFinalSetFinish"
                 android:orientation="vertical" />
+-->
         </LinearLayout>
         <LinearLayout
             android:id="@+id/llFinalSetFinish"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="horizontal"
@@ -569,23 +651,41 @@
 
             <TextView
                 android:id="@+id/lblFinalSetFinish"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:text="@string/sb_FinalSetFinish"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spFinalSetFinish"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="0dp"
+                android:layout_weight="3"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/spNewBalls"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spFinalSetFinish"
+                android:layout_margin="4dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:nextFocusDown="@+id/spNewBalls"
                 android:orientation="vertical" />
+-->
         </LinearLayout>
         <LinearLayout
             android:id="@+id/llNewBalls"
-            android:layout_width="fill_parent"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="horizontal"
@@ -593,19 +693,37 @@
 
             <TextView
                 android:id="@+id/lblNewBalls"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:text="@string/sb_NewBalls"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spNewBalls"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="0dp"
+                android:layout_weight="3"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/spWarmupDuration"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spNewBalls"
+                android:layout_margin="4dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:nextFocusDown="@+id/spWarmupDuration"
                 android:orientation="vertical" />
+-->
         </LinearLayout>
 
         <LinearLayout
@@ -625,18 +743,34 @@
                 android:text="@string/sb_Duration_Warmup"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spWarmupDuration"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/spPauseDuration"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spWarmupDuration"
                 android:visibility="gone"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="1dp"
                 android:layoutMode="opticalBounds"
                 android:nextFocusDown="@+id/spPauseDuration"
                 android:orientation="vertical" />
+-->
             <ToggleButton
                 android:id="@+id/cbWarmupDuration"
                 android:visibility="visible"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
@@ -654,17 +788,34 @@
                 android:text="@string/sb_Duration__and_Pauses"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spPauseDuration"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/useHandInHandOutScoring"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spPauseDuration"
                 android:visibility="gone"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:nextFocusDown="@+id/useHandInHandOutScoring"
                 android:orientation="vertical" />
+-->
             <ToggleButton
                 android:id="@+id/cbPauseDuration"
                 android:visibility="visible"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
@@ -688,14 +839,31 @@
                 android:textSize="@dimen/txt_small"
                 android:layout_marginEnd="1dp"
                 />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spPauseDurationBetweenSets"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/goldenPointFormat"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spPauseDurationBetweenSets"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:orientation="vertical"/>
+-->
             <ToggleButton
                 android:id="@+id/cbPauseDurationBetweenSets"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
@@ -723,6 +891,7 @@
 
             <Spinner
                 android:id="@+id/spDisciplineStart"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
@@ -746,24 +915,41 @@
                 android:text="@string/number_of_serves_per_player"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spNumberOfServesPerPlayer"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/spHandicapFormat"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spNumberOfServesPerPlayer"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:orientation="vertical" />
+-->
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/llScoringType"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:visibility="visible">
 
             <TextView
                 android:id="@+id/lblUseHandInHandOutScoring"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:inputType="none"
@@ -772,7 +958,9 @@
 
             <ToggleButton
                 android:id="@+id/useHandInHandOutScoring"
-                android:layout_width="wrap_content"
+                android:layout_margin="4dp"
+                android:layout_width="0dp"
+                android:layout_weight="3"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:textOff="@string/lbl_Scoring_PointPerRally"
@@ -818,17 +1006,33 @@
                 android:text="@string/lbl_GoldenPoint"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/goldenPointFormat"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/spHandicapFormat"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/goldenPointFormat"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:textSize="@dimen/txt_small" />
+-->
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/llHandicapFormat"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
             android:orientation="horizontal"
@@ -836,20 +1040,38 @@
 
             <TextView
                 android:id="@+id/lblHandicapFormat"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
+                android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_margin="2dp"
                 android:inputType="none"
                 android:text="@string/handicap"
                 android:textSize="@dimen/txt_small" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/spHandicapFormat"
+                style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+                android:layout_width="0dp"
+                android:layout_weight="3"
+                android:layout_height="wrap_content"
+                android:nextFocusDown="@+id/llLiveScore"
+                android:hint="">
+                <AutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    />
+            </com.google.android.material.textfield.TextInputLayout>
+<!--
             <Spinner
                 android:id="@+id/spHandicapFormat"
+                android:layout_margin="4dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layoutMode="opticalBounds"
                 android:nextFocusDown="@+id/llLiveScore"
                 android:orientation="vertical" />
+-->
         </LinearLayout>
 
         <LinearLayout
@@ -902,7 +1124,9 @@
     <LinearLayout
         android:id="@+id/match_splitterE"
         android:layout_width="match_parent"
-        android:layout_height="2dp"
+        android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
         android:layout_below="@id/llMatchFormat"
         android:background="@drawable/border_dark"
         android:orientation="horizontal" />
@@ -916,206 +1140,213 @@
 
         <TextView
             android:id="@+id/lblEvent"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
+            android:layout_weight="1"
             android:layout_height="match_parent"
             android:text="@string/lbl_event"
-            android:textAppearance="?android:attr/textAppearanceLarge"
-            android:textSize="@dimen/txt_medium" />
+            android:textAppearance="@style/TextAppearance.SB.SectionLabel" />
 
         <LinearLayout
             android:id="@+id/ll_match_event_texts"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
+            android:layout_weight="3"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <com.doubleyellow.scoreboard.view.PreferenceACTextView
-                android:id="@+id/match_event"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_event"
+                style="?attr/textInputOutlinedDenseStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_margin="@dimen/sb_playername_leftpadding"
-                android:background="@drawable/button_dark"
-                android:hint="@string/name"
-                android:imeOptions="actionNext"
-                android:maxLines="1"
-                android:nextFocusDown="@+id/match_division"
-                android:paddingStart="@dimen/sb_playername_leftpadding"
-                android:paddingEnd="@dimen/sb_playername_leftpadding"
-                android:singleLine="true"
-                android:tag="item"
-                android:textCursorDrawable="@null"
-                android:textSize="@dimen/txt_small"
-                dy:PreferenceKeys="eventList,eventLast"
-                dy:defaultACValues="@string/eventList_default" />
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_event"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/name"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/match_division"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="eventList,eventLast"
+                    dy:defaultACValues="@string/eventList_default" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <com.doubleyellow.scoreboard.view.PreferenceACTextView
-                android:id="@+id/match_division"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_division"
+                style="?attr/textInputOutlinedDenseStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_margin="@dimen/sb_playername_leftpadding"
-                android:background="@drawable/button_dark"
-                android:hint="@string/lbl_division"
-                android:imeOptions="actionNext"
-                android:maxLines="1"
-                android:nextFocusDown="@+id/match_round"
-                android:paddingStart="@dimen/sb_playername_leftpadding"
-                android:paddingEnd="@dimen/sb_playername_leftpadding"
-                android:singleLine="true"
-                android:tag="item"
-                android:textCursorDrawable="@null"
-                android:textSize="@dimen/txt_small"
-                dy:PreferenceKeys="divisionList,divisionLast"
-                dy:defaultACValues="@string/divisionList_default" />
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_division"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_division"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/match_round"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="divisionList,divisionLast"
+                    dy:defaultACValues="@string/divisionList_default" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <com.doubleyellow.scoreboard.view.PreferenceACTextView
-                android:id="@+id/match_round"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_round"
+                style="?attr/textInputOutlinedDenseStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_margin="@dimen/sb_playername_leftpadding"
-                android:background="@drawable/button_dark"
-                android:hint="@string/lbl_round"
-                android:imeOptions="actionNext"
-                android:maxLines="1"
-                android:nextFocusDown="@+id/match_location"
-                android:paddingStart="@dimen/sb_playername_leftpadding"
-                android:paddingEnd="@dimen/sb_playername_leftpadding"
-                android:singleLine="true"
-                android:tag="item"
-                android:textCursorDrawable="@null"
-                android:textSize="@dimen/txt_small"
-                dy:PreferenceKeys="roundList,roundLast"
-                dy:defaultACValues="@string/roundList_default" />
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_round"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_round"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/match_location"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="roundList,roundLast"
+                    dy:defaultACValues="@string/roundList_default" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <com.doubleyellow.scoreboard.view.PreferenceACTextView
-                android:id="@+id/match_location"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_location"
+                style="?attr/textInputOutlinedDenseStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_margin="@dimen/sb_playername_leftpadding"
-                android:background="@drawable/button_dark"
-                android:hint="@string/lbl_location"
-                android:imeOptions="actionNext"
-                android:maxLines="1"
-                android:nextFocusDown="@+id/match_court"
-                android:paddingStart="@dimen/sb_playername_leftpadding"
-                android:paddingEnd="@dimen/sb_playername_leftpadding"
-                android:singleLine="true"
-                android:tag="item"
-                android:textCursorDrawable="@null"
-                android:textSize="@dimen/txt_small"
-                dy:PreferenceKeys="locationList,locationLast"
-                dy:defaultACValues="@string/emptyList_default" />
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_location"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_location"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/match_court"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="locationList,locationLast"
+                    dy:defaultACValues="@string/emptyList_default" />
+            </com.google.android.material.textfield.TextInputLayout>
 
-            <com.doubleyellow.scoreboard.view.PreferenceACTextView
-                android:id="@+id/match_court"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_court"
+                style="?attr/textInputOutlinedDenseStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_margin="@dimen/sb_playername_leftpadding"
-                android:background="@drawable/button_dark"
-                android:hint="@string/lbl_court__Default"
-                android:imeOptions="actionNext"
-                android:maxLines="1"
-                android:paddingStart="@dimen/sb_playername_leftpadding"
-                android:paddingEnd="@dimen/sb_playername_leftpadding"
-                android:singleLine="true"
-                android:tag="item"
-                android:textCursorDrawable="@null"
-                android:textSize="@dimen/txt_small"
-                dy:PreferenceKeys="courtList,courtLast"
-                dy:defaultACValues="@string/emptyList_default" />
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_court"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_court__Default"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="courtList,courtLast"
+                    dy:defaultACValues="@string/emptyList_default" />
+            </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
         android:id="@+id/match_splitterR"
         android:layout_width="match_parent"
-        android:layout_height="2dp"
+        android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
         android:layout_below="@id/ll_match_event"
         android:background="@drawable/border_dark"
         android:orientation="horizontal" />
-
-    <TextView
-        android:id="@+id/lblReferee"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_below="@id/match_splitterR"
-        android:text="@string/lbl_referee"
-        android:textAppearance="?android:attr/textAppearanceLarge"
-        android:textSize="@dimen/txt_medium" />
 
     <LinearLayout
         android:id="@+id/ll_referees"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignTop="@id/lblReferee"
-        android:layout_toEndOf="@id/lblReferee"
-        android:orientation="vertical">
+        android:layout_below="@id/match_splitterR"
+        android:orientation="horizontal">
 
-        <com.doubleyellow.scoreboard.view.PreferenceACTextView
-            android:id="@+id/match_referee"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_margin="@dimen/sb_playername_leftpadding"
+        <TextView
+            android:id="@+id/lblReferee"
+            android:layout_width="0dp"
             android:layout_weight="1"
-            android:background="@drawable/button_dark"
-            android:hint="@string/lbl_referee"
-            android:imeOptions="actionNext"
-            android:maxLines="1"
-            android:nextFocusDown="@+id/match_marker"
-            android:paddingStart="@dimen/sb_playername_leftpadding"
-            android:paddingEnd="@dimen/sb_playername_leftpadding"
-            android:singleLine="true"
-            android:tag="item"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/txt_small"
-            dy:PreferenceKeys="refereeList,refereeName"
-            dy:defaultACValues="" />
+            android:layout_height="match_parent"
+            android:text="@string/lbl_referee"
+            android:textAppearance="@style/TextAppearance.SB.SectionLabel" />
 
-        <com.doubleyellow.scoreboard.view.PreferenceACTextView
-            android:id="@+id/match_marker"
-            android:layout_width="match_parent"
+        <LinearLayout
+            android:id="@+id/ll_referees_texts"
+            android:layout_width="0dp"
+            android:layout_weight="3"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_margin="@dimen/sb_playername_leftpadding"
-            android:layout_weight="1"
-            android:background="@drawable/button_dark"
-            android:hint="@string/lbl_marker"
-            android:imeOptions="actionNext"
-            android:maxLines="1"
-            android:nextFocusDown="@+id/match_assessor"
-            android:paddingStart="@dimen/sb_playername_leftpadding"
-            android:paddingEnd="@dimen/sb_playername_leftpadding"
-            android:singleLine="true"
-            android:tag="item"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/txt_small"
-            dy:PreferenceKeys="refereeList,markerName"
-            dy:defaultACValues="" />
+            android:orientation="vertical">
 
-        <com.doubleyellow.scoreboard.view.PreferenceACTextView
-            android:id="@+id/match_assessor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_margin="@dimen/sb_playername_leftpadding"
-            android:layout_weight="1"
-            android:background="@drawable/button_dark"
-            android:hint="@string/lbl_assessor"
-            android:imeOptions="actionDone"
-            android:maxLines="1"
-            android:paddingStart="@dimen/sb_playername_leftpadding"
-            android:paddingEnd="@dimen/sb_playername_leftpadding"
-            android:singleLine="true"
-            android:tag="item"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/txt_small"
-            dy:PreferenceKeys="refereeList,assessorName"
-            dy:defaultACValues="" />
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_referee"
+                style="?attr/textInputOutlinedDenseStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/sb_playername_leftpadding"
+                >
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_referee"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_referee"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/match_marker"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="refereeList,refereeName"
+                    dy:defaultACValues="" />
+            </com.google.android.material.textfield.TextInputLayout>
 
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_marker"
+                style="?attr/textInputOutlinedDenseStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_marker"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_marker"
+                    android:imeOptions="actionNext"
+                    android:maxLines="1"
+                    android:nextFocusDown="@+id/match_assessor"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="refereeList,markerName"
+                    dy:defaultACValues="" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_match_assessor"
+                style="?attr/textInputOutlinedDenseStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/sb_playername_leftpadding">
+                <com.doubleyellow.scoreboard.view.PreferenceACTextView
+                    style="@style/Widget.Material3.AutoCompleteTextView.OutlinedBox.Dense"
+                    android:id="@+id/match_assessor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/lbl_assessor"
+                    android:imeOptions="actionDone"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    dy:PreferenceKeys="refereeList,assessorName"
+                    dy:defaultACValues="" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
@@ -1134,11 +1365,26 @@
             android:text="@string/pref_officialAnnouncementsLanguage"
             android:textSize="@dimen/txt_small" />
 
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/spAnnouncementLanguage"
+            style="?attr/textInputOutlinedExposedDropdownMenuStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="">
+            <AutoCompleteTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                />
+        </com.google.android.material.textfield.TextInputLayout>
+<!--
         <Spinner
             android:id="@+id/spAnnouncementLanguage"
+            android:layout_margin="4dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layoutMode="opticalBounds"
             android:orientation="vertical" />
+-->
     </LinearLayout>
 </androidx.percentlayout.widget.PercentRelativeLayout>

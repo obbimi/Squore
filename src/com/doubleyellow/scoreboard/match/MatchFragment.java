@@ -44,7 +44,7 @@ public class MatchFragment extends Fragment
             }
             boolean bIsDoubles = this instanceof MatchFragmentDoubles;
             MatchView rootView = new MatchView(context, bIsDoubles, null, PreferenceValues.getNewMatchLayout(context));
-            ColorPrefs.setColors(getActivity(), rootView);
+            //ColorPrefs.setColors(getActivity(), rootView); // no longer do this now we are using material views m3 in new (doubles/singles) match
             rootView.initPlayerColors();
         //}
 

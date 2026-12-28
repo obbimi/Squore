@@ -20,7 +20,7 @@ package com.doubleyellow.scoreboard.view;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.util.AttributeSet;
-import android.widget.CheckBox;
+import com.google.android.material.checkbox.MaterialCheckBox;
 import android.widget.CompoundButton;
 import com.doubleyellow.scoreboard.R;
 import com.doubleyellow.scoreboard.prefs.PreferenceKeys;
@@ -30,7 +30,7 @@ import com.doubleyellow.scoreboard.prefs.PreferenceValues;
  * Checkbox to toggle a certain preference value.
  * Mainly used to allow the user to disable triggering certain dialogs automatically
  */
-public class PreferenceCheckBox extends CheckBox
+public class PreferenceCheckBox extends MaterialCheckBox
 {
     private PreferenceKeys preferenceKey  = null;
     private boolean        bDefaultValue  = false;

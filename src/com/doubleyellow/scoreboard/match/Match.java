@@ -149,7 +149,7 @@ public class Match extends XActivity implements MenuHandler, MQTTRemoteActionRec
         PreferenceValues.setOverwrites(FeedMatchSelector.mFeedPrefOverwrites);
         vMatchView = new MatchView(this, bIsDoubles, model, NewMatchLayout.AllFields);
         setContentView(vMatchView);
-        ColorPrefs.setColors(this, vMatchView);
+        //ColorPrefs.setColors(this, vMatchView); // no longer do this now we are using material views m3 in new (doubles/singles) match
 
         if ( model != null ) {
             vMatchView.setPlayers(sA, sB, sCountryA, sCountryB, sAvatarA, sAvatarB, sClubA, sClubB, lTeamPlayersA, lTeamPlayersB);
