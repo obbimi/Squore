@@ -147,21 +147,26 @@ public class MaterialUtil {
     }
 
     /** Most icons are white images: ensure they are visible on a light action bar as well */
-    public static void tintMenuIcons(Context context, Menu menu) {
-        if ( menu == null ) { return; }
+    public static int tintMenuIcons(Context context, Menu menu) {
+        if ( menu == null ) { return 0; }
+
         ColorStateList csl = null;
         try {
             csl = ColorStateList.valueOf(getColor(context, com.google.android.material.R.attr.colorOnSurfaceVariant));
         } catch (Exception e) {
             Log.w(TAG, "com.google.android.material.R.attr.colorOnSurfaceVariant not found"); // should not happen anymore once fully migrated
-            return;
+            return 0;
         }
+
+        int iReturn = 0;
         for (int i = 0; i < menu.size(); i++) {
             MenuItem item = menu.getItem(i);
             MenuItemCompat.setIconTintList(item, csl);
+            iReturn++;
             if ( item.hasSubMenu() ) {
-                tintMenuIcons(context, item.getSubMenu());
+                iReturn += tintMenuIcons(context, item.getSubMenu());
             }
         }
+        return iReturn;
     }
 }

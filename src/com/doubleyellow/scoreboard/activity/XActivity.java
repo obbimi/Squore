@@ -19,6 +19,7 @@ package com.doubleyellow.scoreboard.activity;
 
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.view.Menu;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
@@ -29,6 +30,8 @@ import androidx.fragment.app.FragmentManager;
 import com.doubleyellow.android.view.Orientation;
 import com.doubleyellow.android.view.ViewUtil;
 import com.doubleyellow.scoreboard.util.SDKUtil;
+import com.doubleyellow.scoreboard.R;
+import com.doubleyellow.scoreboard.util.MaterialUtil;
 
 public abstract class XActivity extends /*Activity*/ AppCompatActivity /* For Implementing ChromeCast: just the button?! */ {
 
@@ -66,6 +69,11 @@ public abstract class XActivity extends /*Activity*/ AppCompatActivity /* For Im
             splashScreenViewProvider.remove();
         });
 
+        if ( useScoreboardColorsForActionBar() ) {
+            // must be done before the action bar is created
+            getTheme().applyStyle(R.style.ThemeOverlay_SB_ScoreBoard, true);
+        }
+
         SDKUtil.doSdk36FixForActionBar(this);
 
         super.onCreate(savedInstanceState);
@@ -97,10 +105,26 @@ public abstract class XActivity extends /*Activity*/ AppCompatActivity /* For Im
     }
     public void setActionBarBGColor(Integer iBgColor) {
         ActionBar bar = getXActionBar();
-        if ( (bar != null) && (iBgColor != null)) {
+        if ( bar == null ) { return; }
+        if ( useScoreboardColorsForActionBar() == false ) {
+            iBgColor = MaterialUtil.getColor(this, com.google.android.material.R.attr.colorSurface);
+        }
+        if ( iBgColor != null ) {
             ColorDrawable cd = new ColorDrawable(iBgColor);
             bar.setBackgroundDrawable(cd);
         }
+    }
+    /** Only the scoreboard has an action bar in one of the colors selected by the user (always dark). Others follow the Material theme */
+    protected boolean useScoreboardColorsForActionBar() {
+        return false;
+    }
+
+    @Override public boolean onPrepareOptionsMenu(Menu menu) {
+        boolean bReturn = super.onPrepareOptionsMenu(menu);
+        if ( useScoreboardColorsForActionBar() == false ) {
+            MaterialUtil.tintMenuIcons(this, menu);
+        }
+        return bReturn;
     }
     protected void setHomeButtonEnabledOnActionBar() {
         // enables the activity icon as a 'home' button. required if "android:targetSdkVersion" > 14
