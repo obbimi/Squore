@@ -227,11 +227,11 @@
 -->
         </activity>
 
-        <activity android:name="com.doubleyellow.scoreboard.match.Match" android:label="@string/sb_new_match">
+        <activity android:name="com.doubleyellow.scoreboard.match.Match" android:label="@string/sb_new_match" android:theme="@style/SBMatchTheme">
             <!--<meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.doubleyellow.scoreboard.main.ScoreBoard" />-->
         </activity>
 
-        <activity android:name="com.doubleyellow.scoreboard.match.MatchTabbed" android:label="@string/sb_new_match">
+        <activity android:name="com.doubleyellow.scoreboard.match.MatchTabbed" android:label="@string/sb_new_match" android:theme="@style/SBMatchTheme">
             <!--<meta-data android:name="android.support.PARENT_ACTIVITY" android:value="com.doubleyellow.scoreboard.main.ScoreBoard" />-->
         </activity>
         <activity android:name="com.doubleyellow.scoreboard.archive.ArchiveTabbed" android:label="@string/Archive">

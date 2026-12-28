@@ -317,6 +317,11 @@
         -->
     </style>
 
+    <style name="SBMatchTheme" parent="Base.SBTheme">
+<!--        <item name="android:background">@drawable/header_back</item>-->
+        <item name="android:editTextStyle">@style/Preference.SB</item>
+    </style>
+
     <!-- Settings screen: rows with Material3 typography and switches -->
     <style name="SBPreferencesTheme" parent="Base.SBTheme">
 
